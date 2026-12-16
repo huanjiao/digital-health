@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitting time, activity and BMI • NHANES 2017–2018</title>
+<style>
+:root{--ink:#102f40;--muted:#486271;--teal:#007f79;--blue:#25649b;--line:#cedce0;--paper:#f4f7f7;--warm:#d0903e;--font:Aptos,"Segoe UI","DejaVu Sans",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--font);font-variant-numeric:tabular-nums;scrollbar-color:#7f9b9f var(--paper)}
+::selection{background:#f7daa9;color:#182e3b}
+button,a{font:inherit;color:inherit;cursor:pointer;text-underline-offset:3px}
+button{border:0;background:none;padding:0;appearance:none}
+:focus-visible{outline:3px solid #b8741e;outline-offset:3px}
+main{width:min(1240px,100%);margin:0 auto;background:white}
+header{background:var(--ink);color:white;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:4px solid var(--warm)}
+.eyebrow{display:block;color:#aee3dc;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font:normal clamp(28px,3vw,40px)/1.15 Georgia,serif;letter-spacing:-.02em;margin-top:4px}
+.byline{text-align:right;color:#d5e4e7;font-size:13px}
+.byline strong{display:block;color:white;font-weight:600;font-size:16px;margin-bottom:4px}
+.controls{display:flex;gap:16px;justify-content:space-between;align-items:center;background:#f0f6f6;padding:10px 32px;font-size:14px;color:#284758}
+#clear{padding:6px 12px;background:white;border:1px solid #90abad;border-radius:4px;line-height:1.4;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap;color:#134d4d}
+#clear:hover:not(:disabled){background:#def1ee}
+#clear:disabled{color:#5c7074;border-color:#c1d1d2;cursor:default;background:transparent}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:20px 32px 16px;gap:20px}
+dl>div+div{border-left:1px solid var(--line);padding-left:24px}
+dt{font-size:15px;font-weight:600}
+dd{font:600 clamp(28px,3.1vw,40px)/1.16 var(--font);letter-spacing:-.03em;margin-top:4px}
+dd span{font-size:15px;letter-spacing:0;font-weight:400;color:var(--muted)}
+.sub{font-size:13px;color:var(--muted);margin-top:4px}
+#active{color:var(--teal)}#bmi{color:var(--blue)}
+.section{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin:0 32px}
+.panel{min-width:0;padding:20px 24px 20px 0}
+.panel+.panel{border-left:1px solid var(--line);padding-left:24px;padding-right:0}
+h2{font-weight:650;font-size:20px;line-height:1.25;letter-spacing:-.02em}
+h2 span{display:block;color:var(--muted);font-size:13px;line-height:1.45;font-weight:400;letter-spacing:0;margin-top:4px}
+.plot{--hue:var(--teal);--label:84px;--result:60px;margin-top:12px}
+#sitting{--hue:var(--blue)}
+.bars{height:156px;display:grid;grid-auto-rows:1fr;position:relative}
+.bars:before{content:"";position:absolute;inset:0 var(--result) 0 var(--label);border-right:1px solid #dae4e6;border-left:1px solid #b6c9cd;background:repeating-linear-gradient(to right,transparent 0 calc(25% - 1px),#dae4e6 calc(25% - 1px) 25%);pointer-events:none}
+.bar{width:100%;display:grid;grid-template-columns:var(--label) 1fr var(--result);align-items:center;position:relative;text-align:left;font-size:14px;border-radius:2px}
+.bar b{text-align:right;font-size:15px}
+.bar .fill{display:block;height:20px;width:var(--length);background:var(--hue);transition:width .18s ease-out;border-radius:0 2px 2px 0}
+#age .fill{height:26px}
+.bar[aria-pressed="true"]{background:#faf0dc;box-shadow:inset 3px 0 0 var(--warm);font-weight:700}
+.bar[aria-pressed="true"] .cat{padding-left:8px}
+.bar:hover{background-color:#edf4f590}
+.bar[aria-pressed="true"]:hover{background-color:#fae7c6}
+.plot.filtered .bar[aria-pressed="false"] .fill{opacity:.48}
+.axis{display:flex;justify-content:space-between;margin:6px var(--result) 0 var(--label);font-size:12px;color:var(--muted)}
+.axis span{width:0;display:flex;justify-content:center}
+.lower{grid-template-columns:1.35fr 1fr}
+.heat{display:grid;grid-template-columns:80px 1fr 1fr;gap:4px;align-items:center;font-size:14px;margin-top:12px}
+.heat .col{text-align:center;font-weight:600;color:var(--muted)}
+.cell{display:flex;gap:12px;align-items:center;justify-content:center;padding:8px 4px;cursor:help;border-radius:2px}
+.cell b{font-size:21px;line-height:1.25}.cell small{font-size:13px}
+.cell:hover{outline:2px solid var(--ink);outline-offset:1px}
+.legend{font-size:12px;color:var(--muted);margin-top:8px;display:flex;gap:8px;align-items:center}
+.legend i{display:inline-block;width:96px;height:9px;background:linear-gradient(to right,#e8f4f2,#83c9bc,#14615f)}
+.legend .key{margin-left:auto}
+aside h2{font-family:Georgia,serif;font-weight:400;font-size:22px}
+aside p{font-size:14px;line-height:1.45;color:#29495a;margin-top:8px;max-width:68ch}
+aside p:first-of-type{padding-left:12px;border-left:3px solid var(--warm);color:var(--ink)}
+footer{background:#eef4f5;color:#47606e;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;font-size:12px;padding:12px 32px}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--teal)}
+#tip{position:fixed;z-index:10;width:min(284px,calc(100vw - 24px));pointer-events:none;color:#fff;background:#0e2d3e;padding:14px 16px;border-radius:4px;font-size:13px;box-shadow:0 6px 24px #0e2d3e33}
+#tip strong{display:block;color:#aee3dc;margin-bottom:8px;font-size:14px}
+#tip div{display:flex;justify-content:space-between;gap:12px;line-height:1.7}
+#tip p{color:#ffe3b0;margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:900px){
+  header,.controls,dl,footer{padding-left:20px;padding-right:20px}
+  .section{margin:0 20px}.section,.lower{grid-template-columns:1fr}
+  .panel,.panel+.panel{padding:16px 0;border-left:0}
+  .panel+.panel{border-top:1px solid var(--line)}
+  dl{gap:12px}dl>div+div{padding-left:12px}
+  dt{font-size:14px}.byline{font-size:12px}
+  aside p{max-width:75ch}.bars{height:148px}
+}
+@media(max-width:580px){
+  header{align-items:start;flex-direction:column;gap:8px}.byline{text-align:left}.byline strong{display:inline;font-size:13px;margin-right:8px}
+  .controls{gap:8px;align-items:center;font-size:13px}#clear{padding:8px}#clear svg{display:none}
+  dl{grid-template-columns:repeat(2,1fr);row-gap:16px}dl>div:nth-child(3){border:0;padding-left:0}
+  .plot{--label:72px;--result:52px}.bar,.bar b{font-size:13px}
+  .heat{grid-template-columns:60px 1fr 1fr}.cell{flex-direction:column;gap:0}
+  .legend{flex-wrap:wrap}.legend .key{margin-left:0}.legend i{width:52px}
+  .eyebrow{font-size:11px}.sub{font-size:12px}h2{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}#tip,#clear{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><span class="eyebrow">NHANES 2017–2018 &nbsp; / &nbsp; Adults aged 20+</span><h1>Sitting time, activity and BMI</h1></div>
+  <div class="byline"><strong>Hannah Dong</strong>Interactive preview, not a Tableau screenshot</div>
+</header>
+<div class="controls"><p>Select an age or sitting bar to filter the other chart and the results below. Select it again to clear.</p><button id="clear" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.74 3.03L3 8"/><path d="M3 3v5h5"/></svg>Reset filters</button></div>
+<noscript><p>Please enable JavaScript to view the interactive results.</p></noscript>
+<dl aria-live="polite" aria-atomic="true">
+  <div><dt>Adults in sample</dt><dd id="count"></dd><p class="sub">Unweighted count</p></div>
+  <div><dt>Mean BMI</dt><dd id="bmi"></dd><p class="sub">Measured height and weight</p></div>
+  <div><dt>Mean sitting time</dt><dd id="hours"></dd><p class="sub">Reported on a typical day</p></div>
+  <div><dt>Vigorous recreation</dt><dd id="active"></dd><p class="sub">Reported in a typical week</p></div>
+</dl>
+<section class="section" aria-label="Linked charts">
+  <div class="panel"><h2>Vigorous recreation by age<span id="ageTitle"></span></h2><div class="plot" id="age"></div></div>
+  <div class="panel"><h2>Mean BMI by daily sitting time<span id="sitTitle"></span></h2><div class="plot" id="sitting"></div></div>
+</section>
+<section class="section lower">
+  <div class="panel">
+    <h2>Mean BMI by sex and vigorous recreation<span id="matrixTitle"></span></h2>
+    <div id="matrix" class="heat" aria-label="Mean BMI by reported sex and vigorous recreation"></div>
+    <div class="legend"><span>≤24</span><i></i><span>≥36 kg/m²</span><span class="key">Darker means higher BMI. &nbsp; n = sample count.</span></div>
+  </div>
+  <aside class="panel">
+    <h2>How to read the results</h2>
+    <p id="observation" aria-live="polite"></p>
+    <p>“Yes” means at least 10 continuous minutes of vigorous sport, fitness or recreation in a typical week. “No” does not rule out other activity.</p>
+    <p>Hover over or focus on a bar or cell to see group counts and values. Small groups are less precise. These comparisons cannot establish cause and effect.</p>
+  </aside>
+</section>
+<footer><span>Source: CDC/NCHS, NHANES 2017–2018. Means and percentages use MEC exam weights.</span>
+  <nav aria-label="NHANES source codebooks"><a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm">Demographics</a><a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.htm">Body measures</a><a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/PAQ_J.htm">Physical activity</a></nav>
+</footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+"use strict";
+const rows=[{"Age group":"20–39","Sitting":"0 to <4 h","Sex":"Female","Recreation":"No","Adults":180,"Weight":7525685.16904876194894,"BMI total":221088344.07104730606079,"Hours total":15766224.47530642710626,"Active weight":0.0},{"Age group":"20–39","Sitting":"0 to <4 h","Sex":"Female","Recreation":"Yes","Adults":88,"Weight":4338432.75856110546738,"BMI total":115900771.8865237236023,"Hours total":9316859.69217763654888,"Active weight":4338432.75856110546738},{"Age group":"20–39","Sitting":"0 to <4 h","Sex":"Male","Recreation":"No","Adults":135,"Weight":6971237.55289413593709,"BMI total":200636992.31143632531166,"Hours total":15175882.60444397106767,"Active weight":0.0},{"Age group":"20–39","Sitting":"0 to <4 h","Sex":"Male","Recreation":"Yes","Adults":119,"Weight":6651607.32033371832222,"BMI total":185225133.12710285186768,"Hours total":13965436.49497259780765,"Active weight":6651607.32033371832222},{"Age group":"20–39","Sitting":"4 to <6 h","Sex":"Female","Recreation":"No","Adults":155,"Weight":7406605.639084931463,"BMI total":222830335.67645221948624,"Hours total":33421987.82031410187483,"Active weight":0.0},{"Age group":"20–39","Sitting":"4 to <6 h","Sex":"Female","Recreation":"Yes","Adults":84,"Weight":4654888.52405325323343,"BMI total":126933946.13133864104748,"Hours total":20761785.39749837294221,"Active weight":4654888.52405325323343},{"Age group":"20–39","Sitting":"4 to <6 h","Sex":"Male","Recreation":"No","Adults":87,"Weight":4222535.67867869604379,"BMI total":131825435.10809198021889,"Hours total":18508698.69682206958532,"Active weight":0.0},{"Age group":"20–39","Sitting":"4 to <6 h","Sex":"Male","Recreation":"Yes","Adults":89,"Weight":4751659.58654573000968,"BMI total":133151230.85920886695385,"Hours total":20777706.62864880636334,"Active weight":4751659.58654573000968},{"Age group":"20–39","Sitting":"6 to <8 h","Sex":"Female","Recreation":"No","Adults":78,"Weight":4203189.22169263008982,"BMI total":140493045.76267006993294,"Hours total":26093151.03524144738913,"Active weight":0.0},{"Age group":"20–39","Sitting":"6 to <8 h","Sex":"Female","Recreation":"Yes","Adults":40,"Weight":2637832.01753727160394,"BMI total":79754343.42217001318932,"Hours total":16873547.47179333865643,"Active weight":2637832.01753727160394},{"Age group":"20–39","Sitting":"6 to <8 h","Sex":"Male","Recreation":"No","Adults":46,"Weight":3704923.02356739109382,"BMI total":113159949.88118325173855,"Hours total":22917700.99927619844675,"Active weight":0.0},{"Age group":"20–39","Sitting":"6 to <8 h","Sex":"Male","Recreation":"Yes","Adults":46,"Weight":2190287.63541923509911,"BMI total":64495118.3317212536931,"Hours total":13641272.48427662998438,"Active weight":2190287.63541923509911},{"Age group":"20–39","Sitting":"8+ h","Sex":"Female","Recreation":"No","Adults":141,"Weight":7308096.28370892349631,"BMI total":223962708.80218103528023,"Hours total":70129647.66190323233604,"Active weight":0.0},{"Age group":"20–39","Sitting":"8+ h","Sex":"Female","Recreation":"Yes","Adults":75,"Weight":4952654.26793797966093,"BMI total":139993937.4951845407486,"Hours total":48342624.33539051562548,"Active weight":4952654.26793797966093},{"Age group":"20–39","Sitting":"8+ h","Sex":"Male","Recreation":"No","Adults":101,"Weight":6563338.04567188024521,"BMI total":200251419.65332487225533,"Hours total":68362410.53036488592625,"Active weight":0.0},{"Age group":"20–39","Sitting":"8+ h","Sex":"Male","Recreation":"Yes","Adults":102,"Weight":7052394.44388984516263,"BMI total":197784795.28542813658714,"Hours total":70028920.94400805234909,"Active weight":7052394.44388984516263},{"Age group":"40–59","Sitting":"0 to <4 h","Sex":"Female","Recreation":"No","Adults":263,"Weight":10071131.5304029583931,"BMI total":298662908.82952517271042,"Hours total":21979344.25245882943273,"Active weight":0.0},{"Age group":"40–59","Sitting":"0 to <4 h","Sex":"Female","Recreation":"Yes","Adults":45,"Weight":1834394.63909915392287,"BMI total":50840603.37664211541414,"Hours total":3540168.27860175911337,"Active weight":1834394.63909915392287},{"Age group":"40–59","Sitting":"0 to <4 h","Sex":"Male","Recreation":"No","Adults":196,"Weight":9070880.57030175998807,"BMI total":265795347.92104217410088,"Hours total":20752957.62742554396391,"Active weight":0.0},{"Age group":"40–59","Sitting":"0 to <4 h","Sex":"Male","Recreation":"Yes","Adults":51,"Weight":2258078.17199302837253,"BMI total":65948160.00043296813965,"Hours total":5042955.17656224220991,"Active weight":2258078.17199302837253},{"Age group":"40–59","Sitting":"4 to <6 h","Sex":"Female","Recreation":"No","Adults":179,"Weight":9450722.39594265446067,"BMI total":292722389.26112151145935,"Hours total":41817391.674694404006,"Active weight":0.0},{"Age group":"40–59","Sitting":"4 to <6 h","Sex":"Female","Recreation":"Yes","Adults":30,"Weight":1611427.45035843877122,"BMI total":42559313.07493600994349,"Hours total":7279141.59213461633772,"Active weight":1611427.45035843877122},{"Age group":"40–59","Sitting":"4 to <6 h","Sex":"Male","Recreation":"No","Adults":133,"Weight":7331499.26886796206236,"BMI total":217643614.41446790099144,"Hours total":32148809.66950296983123,"Active weight":0.0},{"Age group":"40–59","Sitting":"4 to <6 h","Sex":"Male","Recreation":"Yes","Adults":51,"Weight":2659859.18364094756544,"BMI total":76073660.60524287819862,"Hours total":12234595.69118721969426,"Active weight":2659859.18364094756544},{"Age group":"40–59","Sitting":"6 to <8 h","Sex":"Female","Recreation":"No","Adults":70,"Weight":2981551.66158611513674,"BMI total":98778031.39397241175175,"Hours total":18513770.7978873513639,"Active weight":0.0},{"Age group":"40–59","Sitting":"6 to <8 h","Sex":"Female","Recreation":"Yes","Adults":27,"Weight":1217503.69955941219814,"BMI total":34353027.6033361852169,"Hours total":7739570.01132987998426,"Active weight":1217503.69955941219814},{"Age group":"40–59","Sitting":"6 to <8 h","Sex":"Male","Recreation":"No","Adults":81,"Weight":3934029.62965897237882,"BMI total":127144386.55253954231739,"Hours total":24696855.83174100890756,"Active weight":0.0},{"Age group":"40–59","Sitting":"6 to <8 h","Sex":"Male","Recreation":"Yes","Adults":27,"Weight":2103704.95121470978484,"BMI total":63005897.34517826139927,"Hours total":13093322.2116870842874,"Active weight":2103704.95121470978484},{"Age group":"40–59","Sitting":"8+ h","Sex":"Female","Recreation":"No","Adults":193,"Weight":11185360.49132284335792,"BMI total":358680421.79400438070297,"Hours total":110169722.64878404140472,"Active weight":0.0},{"Age group":"40–59","Sitting":"8+ h","Sex":"Female","Recreation":"Yes","Adults":52,"Weight":3581384.30127075547352,"BMI total":103641694.62593461573124,"Hours total":36566724.97537495195866,"Active weight":3581384.30127075547352},{"Age group":"40–59","Sitting":"8+ h","Sex":"Male","Recreation":"No","Adults":153,"Weight":7348927.03805616591126,"BMI total":241521329.36756759881973,"Hours total":73716672.15854346752167,"Active weight":0.0},{"Age group":"40–59","Sitting":"8+ h","Sex":"Male","Recreation":"Yes","Adults":75,"Weight":5424868.63386846054345,"BMI total":166750891.35534957051277,"Hours total":56898887.51821227371693,"Active weight":5424868.63386846054345},{"Age group":"60+","Sitting":"0 to <4 h","Sex":"Female","Recreation":"No","Adults":248,"Weight":6840493.3270258596167,"BMI total":195519326.62876573204994,"Hours total":15440278.86139589361846,"Active weight":0.0},{"Age group":"60+","Sitting":"0 to <4 h","Sex":"Female","Recreation":"Yes","Adults":21,"Weight":954481.83627223491203,"BMI total":28187296.58957876637578,"Hours total":2527819.38964386470616,"Active weight":954481.83627223491203},{"Age group":"60+","Sitting":"0 to <4 h","Sex":"Male","Recreation":"No","Adults":248,"Weight":6147130.87181643303484,"BMI total":173990716.34336569905281,"Hours total":15168674.5708646401763,"Active weight":0.0},{"Age group":"60+","Sitting":"0 to <4 h","Sex":"Male","Recreation":"Yes","Adults":45,"Weight":1062552.5137704317458,"BMI total":28052921.78027940541506,"Hours total":2478343.34451348474249,"Active weight":1062552.5137704317458},{"Age group":"60+","Sitting":"4 to <6 h","Sex":"Female","Recreation":"No","Adults":226,"Weight":8522675.42483483813703,"BMI total":251705334.82324182987213,"Hours total":38057180.22552312910557,"Active weight":0.0},{"Age group":"60+","Sitting":"4 to <6 h","Sex":"Female","Recreation":"Yes","Adults":29,"Weight":1610931.35284697310999,"BMI total":42384751.44647340476513,"Hours total":6903520.97704956494272,"Active weight":1610931.35284697310999},{"Age group":"60+","Sitting":"4 to <6 h","Sex":"Male","Recreation":"No","Adults":225,"Weight":7513776.61107463948429,"BMI total":215961501.82928490638733,"Hours total":32821848.00196543708444,"Active weight":0.0},{"Age group":"60+","Sitting":"4 to <6 h","Sex":"Male","Recreation":"Yes","Adults":35,"Weight":1336890.48549990425818,"BMI total":38228166.67253161966801,"Hours total":5719747.62336172908545,"Active weight":1336890.48549990425818},{"Age group":"60+","Sitting":"6 to <8 h","Sex":"Female","Recreation":"No","Adults":162,"Weight":6818505.12346377130598,"BMI total":207686654.36364322900772,"Hours total":42019689.57358211278915,"Active weight":0.0},{"Age group":"60+","Sitting":"6 to <8 h","Sex":"Female","Recreation":"Yes","Adults":10,"Weight":666150.27509624394588,"BMI total":15945044.36541800014675,"Hours total":3996901.65057746367529,"Active weight":666150.27509624394588},{"Age group":"60+","Sitting":"6 to <8 h","Sex":"Male","Recreation":"No","Adults":141,"Weight":4989274.86518365889788,"BMI total":147622203.44219541549683,"Hours total":31374985.14074790850282,"Active weight":0.0},{"Age group":"60+","Sitting":"6 to <8 h","Sex":"Male","Recreation":"Yes","Adults":24,"Weight":1010667.25823754235171,"BMI total":30983160.21434588730335,"Hours total":6109057.0242549078539,"Active weight":1010667.25823754235171},{"Age group":"60+","Sitting":"8+ h","Sex":"Female","Recreation":"No","Adults":242,"Weight":10217874.76589017547667,"BMI total":317826651.52106302976608,"Hours total":102533190.4722156971693,"Active weight":0.0},{"Age group":"60+","Sitting":"8+ h","Sex":"Female","Recreation":"Yes","Adults":17,"Weight":601267.66178883286193,"BMI total":16584611.14575337991118,"Hours total":5690060.54009754676372,"Active weight":601267.66178883286193},{"Age group":"60+","Sitting":"8+ h","Sex":"Male","Recreation":"No","Adults":241,"Weight":7941528.77342993114144,"BMI total":250421443.93926075100899,"Hours total":80097633.57009924948215,"Active weight":0.0},{"Age group":"60+","Sitting":"8+ h","Sex":"Male","Recreation":"Yes","Adults":22,"Weight":701445.93251415225677,"BMI total":20856529.98306669667363,"Hours total":8012017.86033657751977,"Active weight":701445.93251415225677}];
+const A="Age group",S="Sitting",ages=["20–39","40–59","60+"],sits=["0 to <4 h","4 to <6 h","6 to <8 h","8+ h"];
+const filters={[A]:null,[S]:null};
+const get=id=>document.getElementById(id);
+const num=n=>n.toLocaleString("en-US");
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):"—";
+const percent=n=>Number.isFinite(n)?fmt(100*n,1)+"%":"—";
+function summary(arr){
+  const total=column=>arr.reduce((a,row)=>a+Number(row[column]),0);
+  const w=total("Weight"),mean=key=>w>0?total(key)/w:NaN;
+  return {n:total("Adults"),bmi:mean("BMI total"),hours:mean("Hours total"),active:mean("Active weight")};
+}
+function sampleExcept(except){
+  return rows.filter(r=>[A,S].every(k=>k===except || !filters[k] || r[k]===filters[k]));
+}
+const tip=get("tip");
+function hide(){tip.hidden=true}
+function position(e,el){
+  const box=el.getBoundingClientRect(),x=e.clientX||box.left+box.width/2,y=e.clientY||box.top+box.height/2;
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(12,Math.min(innerWidth-w-12,x+16))+"px";
+  tip.style.top=Math.max(12,y+16+h>innerHeight-12?y-h-16:y+16)+"px";
+}
+function describe(el,title,record){
+  const stats=[["Adults",num(record.n)],["Mean BMI",fmt(record.bmi)+" kg/m²"],["Mean sitting time",fmt(record.hours)+" h/day"],["Vigorous recreation",percent(record.active)]];
+  const caveat=record.n<30?"Fewer than 30 adults. Interpret this estimate with caution.":"";
+  el.setAttribute("aria-label",[title,...stats.map(x=>x.join(": ")),caveat].join(". "));
+  const show=e=>{
+    tip.replaceChildren();
+    const heading=document.createElement("strong");heading.textContent=title;tip.append(heading);
+    for(const [key,value] of stats){
+      const div=document.createElement("div"),strong=document.createElement("b");
+      div.append(key);strong.textContent=value;div.append(strong);tip.append(div);
+    }
+    if(caveat){const p=document.createElement("p");p.textContent=caveat;tip.append(p)}
+    tip.hidden=false;position(e,el);
+  };
+  el.onpointerenter=show;el.onfocus=show;el.onpointermove=e=>{if(!tip.hidden)position(e,el)};
+  el.onpointerleave=hide;el.onblur=hide;
+}
+function plot(id,key,labels){
+  const age=key===A,root=get(id),pool=sampleExcept(key);
+  const data=labels.map(value=>summary(pool.filter(r=>r[key]===value)));
+  const metric=q=>age?q.active*100:q.bmi;
+  const limit=Math.max(age?60:40,Math.ceil(Math.max(...data.map(q=>metric(q)||0))/20)*20);
+  if(!root.children.length){
+    const bars=document.createElement("div");bars.className="bars";
+    for(const value of labels){
+      const b=document.createElement("button");b.className="bar";
+      b.innerHTML='<span class="cat"></span><span class="fill"></span><b></b>';
+      b.firstChild.textContent=value;
+      b.onclick=()=>{filters[key]=filters[key]===value?null:value;refresh()};
+      bars.append(b);
+    }
+    const axis=document.createElement("div");axis.className="axis";axis.setAttribute("aria-hidden","true");
+    root.append(bars,axis);
+  }
+  root.classList.toggle("filtered",!!filters[key]);
+  data.forEach((q,i)=>{
+    const b=root.firstChild.children[i],value=labels[i];
+    b.setAttribute("aria-pressed",String(filters[key]===value));
+    b.disabled=!q.n;
+    b.style.setProperty("--length",(100*(metric(q)||0)/limit)+"%");
+    b.lastChild.textContent=age?percent(q.active):fmt(q.bmi);
+    describe(b,(age?"Age ":"Sitting ")+value+(age?" · "+(filters[S]||"All sitting times"):" · "+(filters[A]?"Age "+filters[A]:"All ages")),q);
+  });
+  root.lastChild.replaceChildren(...[0,1,2,3,4].map(i=>{const s=document.createElement("span");s.textContent=String(limit*i/4)+(age?"%":"");return s}));
+}
+function fillColor(v){
+  const t=Math.min(1,Math.max(0,(v-24)/12)),f=t<=.5?t*2:(t-.5)*2;
+  const a=t<=.5?[232,244,242]:[131,201,188],b=t<=.5?[131,201,188]:[20,97,95];
+  const c=a.map((n,i)=>Math.round(n+(b[i]-n)*f));
+  const components=c.map(x=>(x/255)<=.04045?x/3294.6:((x/255+.055)/1.055)**2.4);
+  const luminance=components[0]*.2126+components[1]*.7152+components[2]*.0722;
+  return ["rgb("+c.join(",")+")",luminance>.18?"#061a22":"#ffffff"];
+}
+function matrix(data){
+  const m=get("matrix");m.replaceChildren();
+  for(const str of ["Sex","No","Yes"]){
+    const label=document.createElement("div");label.textContent=str;if(str!=="Sex")label.className="col";m.append(label);
+  }
+  for(const sex of ["Female","Male"]){
+    const row=document.createElement("div");row.textContent=sex;m.append(row);
+    for(const rec of ["No","Yes"]){
+      const q=summary(data.filter(r=>r.Sex===sex&&r.Recreation===rec)),el=document.createElement("div");
+      el.className="cell";el.tabIndex=0;el.setAttribute("role","img");
+      const [bg,fg]=q.n?fillColor(q.bmi):["#f0f3f4","#284758"];el.style.backgroundColor=bg;el.style.color=fg;
+      el.innerHTML="<b>"+fmt(q.bmi)+"</b><small>n = "+num(q.n)+(q.n<30?"*":"")+"</small>";
+      describe(el,sex+" · Vigorous recreation: "+rec,q);m.append(el);
+    }
+  }
+  document.querySelector(".key").textContent=m.textContent.includes("*")?"* Fewer than 30 adults. Use caution.":"Darker means higher BMI.   n = sample count.";
+}
+function refresh(){
+  hide();const data=sampleExcept(),q=summary(data);
+  const age=filters[A]?"Ages "+filters[A]:"All ages",sitting=filters[S]?filters[S]+" sitting per day":"All sitting times";
+  get("clear").disabled=!(filters[A]||filters[S]);
+  get("count").textContent=num(q.n);get("bmi").innerHTML=fmt(q.bmi)+" <span>kg/m²</span>";
+  get("hours").innerHTML=fmt(q.hours)+" <span>h/day</span>";get("active").textContent=percent(q.active);
+  get("ageTitle").textContent="Share answering yes (%)  ·  "+sitting;
+  get("sitTitle").textContent="Body mass index (kg/m²)  ·  "+age;
+  get("matrixTitle").textContent=age+"  ·  "+sitting+"  ·  BMI in kg/m²";
+  plot("age",A,ages);plot("sitting",S,sits);matrix(data);
+  const yes=summary(data.filter(r=>r.Recreation==="Yes")),no=summary(data.filter(r=>r.Recreation==="No"));
+  get("observation").textContent=yes.n&&no.n?"In this selection, mean BMI was "+fmt(yes.bmi)+" for adults who reported vigorous recreation and "+fmt(no.bmi)+" for those who did not.":"Too few responses to compare both recreation groups.";
+}
+get("clear").onclick=()=>{filters[A]=filters[S]=null;refresh()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+window.addEventListener("scroll",hide,{passive:true});window.addEventListener("resize",hide);
+refresh();
+</script>
+</body>
+</html>

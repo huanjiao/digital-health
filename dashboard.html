@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>BMI and prediction error · NHANES 2017–2018 · Hannah Dong</title>
+<style>
+:root{--ink:#152f3b;--quiet:#465f6c;--teal:#00695f;--blue:#426b93;--light:#dce6e9;--mist:#f3f7f7;--line:#c7d6da;--soft:#e6f3f0;--paper:white}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1260px,94%);margin:0 auto;padding:30px 0 28px}
+header{border-top:4px solid var(--teal);padding:16px 0 23px}
+.topline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:var(--quiet);font-size:13px}
+.eyebrow{font-weight:700;letter-spacing:1.4px;color:var(--teal);font-size:12px;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font:normal clamp(32px,3.8vw,50px)/1.06 Georgia,serif;letter-spacing:-1.25px;margin:13px 0 8px}
+header p{font-size:16px;max-width:76ch}
+.frame{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:22px 25px 17px;display:flex;flex-direction:column}
+.hgroup{display:flex;align-items:baseline;gap:12px}
+h2{font-size:21px;font-weight:660;line-height:1.27;letter-spacing:-.4px}
+.letter{font:700 15px/1.4 Georgia,serif;color:var(--teal);border-bottom:2px solid var(--teal)}
+.scope{font-size:13px;color:var(--quiet);margin-top:4px}
+.actions{margin:15px 0 10px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+fieldset{padding:0;border:0;margin:0;min-inline-size:0;display:inline-flex;flex-wrap:wrap;align-items:center;gap:0;border-radius:5px;background:var(--mist)}
+fieldset label{cursor:pointer;position:relative}
+fieldset span{display:block;font-size:13px;font-weight:600;padding:7px 12px;border-radius:4px;line-height:1.5}
+input[type="radio"],.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+input:checked+span{background:var(--teal);color:#fff}
+input:focus-visible+span,summary:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #e59e30;outline-offset:2px}
+input:not(:checked)+span:hover{background:#e0ebec}
+.hint,.metricselect{font-size:12px;color:var(--quiet)}
+select{appearance:auto;color:var(--ink);font:inherit;font-weight:600;font-size:13px;border:1px solid var(--line);background:white;padding:7px;border-radius:4px}
+.visual{padding:0 0 7px}
+.chart{border-collapse:collapse;table-layout:fixed;width:100%;font-size:14px}
+.chart th,.chart td{padding:5px 0;font-weight:400;text-align:left;vertical-align:middle}
+.chart th[scope=row]{width:31%;line-height:1.23;padding-right:5px}
+.chart th[scope=row] small{display:block;color:var(--quiet);font-size:11.5px;font-weight:400}
+.chart td:last-child{width:18%;text-align:right;font-weight:600}
+.chart .focus th[scope=row],.chart .focus td:last-child{font-weight:700;color:var(--teal)}
+.chart tr+tr:not(.ticks) th,.chart tr+tr:not(.ticks) td{border-top:1px solid #edf1f2}
+.chart .ticks td{padding:0;height:23px}
+.scale{position:relative;margin:0 8px;height:22px;color:var(--quiet);font-size:11px}
+.scale b{font-weight:400;position:absolute;transform:translateX(-50%);top:4px;white-space:nowrap}
+.track{height:23px;position:relative;margin:0 8px}
+.track:before{position:absolute;top:calc(50% - .5px);left:0;right:0;content:"";height:1px;background:var(--line)}
+.grid{height:100%;width:1px;background:#dbe5e8;position:absolute}
+.zero{background:#869aa6}
+.marker{position:absolute;top:50%;height:12px;width:12px;border:1px solid white;transform:translate(-50%,-50%);background:var(--blue);border-radius:50%}
+.focus .marker{background:var(--teal);border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}
+.interval{position:absolute;top:calc(50% - 2.5px);height:5px;background:var(--blue)}
+.interval:before,.interval:after{content:"";display:block;position:absolute;top:-5px;height:15px;width:2px;background:inherit}
+.interval:after{right:0}
+.focus .interval{background:var(--teal)}
+#ranges .chart th[scope=row]{width:23%}
+#ranges .chart td:last-child{width:25%}
+#ranges .chart th,#ranges .chart td{padding-top:11px;padding-bottom:11px}
+#ranges .chart td:last-child{white-space:nowrap}
+#ranges .chart .ticks td{padding:0}
+.explain{font-size:12.5px;color:var(--quiet);margin:4px 0 11px}
+.finding{border-top:1px solid var(--light);padding-top:11px;margin-top:auto;font-size:14px;min-height:3.9em}
+.finding b{color:var(--teal)}
+.source{font-size:12px;color:var(--quiet);margin-top:10px}
+footer{padding:17px 0 0;font-size:13px;color:var(--quiet)}
+footer p+p{margin-top:6px}
+footer strong{color:var(--ink)}
+button{background:none;border:0;color:var(--teal);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;font-size:14px}
+summary{font-weight:650;color:var(--teal);cursor:pointer}
+details p{margin:10px 0;color:var(--quiet);max-width:106ch}
+details .scroll{overflow-x:auto}
+.values{font-size:13px;border-collapse:collapse;width:100%;margin:10px 0 16px}
+.values caption{font-weight:650;text-align:left;padding:4px 0}
+.values th,.values td{padding:6px 10px 6px 0;text-align:right;border-bottom:1px solid var(--line)}
+.values th:first-child{text-align:left}
+.values tbody th{font-weight:500}
+@media(max-width:1040px){section{padding:18px 17px}.chart{font-size:13px}.hint{font-size:11.5px}.chart th[scope=row]{width:28%}.chart td:last-child{width:19%}}
+@media(max-width:860px){main{width:min(630px,93%);padding-top:16px}.frame{grid-template-columns:1fr;gap:14px}.chart{font-size:14px}.finding{min-height:0}.topline{font-size:12px}.eyebrow{font-size:11px}header p{font-size:15px}h1{letter-spacing:-.7px}section{padding:19px}.chart th[scope=row]{width:30%}}
+@media(max-width:480px){section{padding:16px 13px}.chart{font-size:12.5px}.chart td:last-child{width:22%}.chart th[scope=row]{width:30%}.chart th[scope=row] small{font-size:11px}.scale{font-size:10px}#ranges .chart td:last-child{width:32%}#ranges .chart th[scope=row]{width:24%}h2{font-size:19px}.hgroup{gap:8px}fieldset span{font-size:12px;padding:8px 10px}.scope{font-size:12px}.actions{gap:8px}.chart td:last-child{letter-spacing:-.15px}.finding{font-size:13px}.hint{font-size:11px}.values{font-size:12px}.topline{justify-content:flex-start;column-gap:16px}}
+@media(max-width:370px){.chart{font-size:11.5px}.scale{font-size:9px}section{padding:13px 10px}.chart td:last-child{width:22%}.chart th[scope=row]{width:31%}#ranges .chart td:last-child{width:33%}.chart th[scope=row] small{font-size:10px}.marker{width:10px;height:10px}}
+@page{size:letter landscape;margin:.28in}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}main{width:100%;padding:0}.frame{grid-template-columns:1fr 1fr;gap:8px}header{padding:5px 0 8px}h1{font-size:27px;margin:4px 0}h2{font-size:16px}section{padding:9px 12px;break-inside:avoid}.topline,.eyebrow,.source,.explain,.scope,.hint,.metricselect{font-size:10px}.actions{margin:5px 0}.explain,.source{margin:3px 0}.finding,footer,header p{font-size:11px;min-height:0}.finding,footer{padding-top:5px}.chart{font-size:11px}.chart th,.chart td,#ranges .chart th,#ranges .chart td{padding:3px 0}.chart th[scope=row] small{font-size:9px;display:inline;margin-left:4px}.chart .ticks td{height:15px}.track{height:16px}.scale{height:16px;font-size:9px}.scale b{top:1px}.visual{padding-bottom:2px}.marker{height:9px;width:9px}fieldset span,select{padding:3px 6px;font-size:10px}button,details{display:none}footer p+p{margin-top:2px}}
+</style>
+<noscript><style>.frame,#reset{display:none}</style></noscript>
+</head>
+<body>
+<main>
+<header>
+<div class="topline"><span class="eyebrow">NHANES 2017–2018</span><span>Hannah Dong &nbsp; / &nbsp; Iowa State University &nbsp; / &nbsp; DH 5160</span><button id="reset" type="button">Reset views</button></div>
+<h1>How closely did the models predict BMI?</h1>
+<p>The updated regression explained 4.5% of the variation in test BMI. Its predictions clustered near the middle of the observed range, missing the extremes.</p>
+</header>
+<noscript>This local dashboard uses JavaScript. The full numeric values are also available in the tables below.</noscript>
+<div class="frame">
+<section aria-labelledby="a">
+<div class="hgroup"><span class="letter" aria-hidden="true">A</span><h2 id="a">BMI by vigorous recreation</h2></div>
+<p class="scope">5,128 adults aged 20 and older with complete data</p>
+<div class="actions">
+<fieldset><legend class="sr">Mean weighting</legend>
+<label><input type="radio" name="weight" value="w" checked><span>Weighted</span></label>
+<label><input type="radio" name="weight" value="u"><span>Unweighted</span></label></fieldset>
+<span class="hint">Mean BMI (kg/m²)</span>
+</div>
+<div class="visual" id="activity"></div>
+<p class="explain" id="a-explain"></p>
+<p class="finding" id="a-note" aria-live="polite"></p>
+<p class="source">Notebook §9c · Descriptive statistics</p>
+</section>
+<section aria-labelledby="b">
+<div class="hgroup"><span class="letter" aria-hidden="true">B</span><h2 id="b">Model performance</h2></div>
+<p class="scope">4,102 adults for training and the same 1,026 for testing each model</p>
+<div class="actions">
+<fieldset><legend class="sr">Model comparison metric</legend>
+<label><input type="radio" name="metric" value="rmse" checked><span>RMSE</span></label>
+<label><input type="radio" name="metric" value="mae"><span>MAE</span></label>
+<label><input type="radio" name="metric" value="r2"><span>R²</span></label></fieldset>
+<span class="hint" id="b-hint"></span>
+</div>
+<div class="visual" id="models"></div>
+<p class="explain" id="b-explain"></p>
+<p class="finding" id="b-note" aria-live="polite"></p>
+<p class="source">Notebook §§3–5 · Unweighted test metrics</p>
+</section>
+<section aria-labelledby="c">
+<div class="hgroup"><span class="letter" aria-hidden="true">C</span><h2 id="c">Measured and predicted BMI</h2></div>
+<p class="scope">1,026 test participants · Updated ordinary least squares (OLS)</p>
+<div class="actions">
+<fieldset><legend class="sr">Range display</legend>
+<label><input type="radio" name="extent" value="limits" checked><span>Min to max</span></label>
+<label><input type="radio" name="extent" value="span"><span>Range width</span></label></fieldset>
+<span class="hint">BMI (kg/m²)</span>
+</div>
+<div class="visual" id="ranges"></div>
+<p class="explain" id="c-explain"></p>
+<p class="finding" id="c-note" aria-live="polite"></p>
+<p class="source">Notebook §§6 and 9d · Test ranges</p>
+</section>
+<section aria-labelledby="d">
+<div class="hgroup"><span class="letter" aria-hidden="true">D</span><h2 id="d">Errors within subgroups</h2></div>
+<p class="scope">1,026 test participants · Updated OLS</p>
+<div class="actions">
+<fieldset><legend class="sr">Grouping variable</legend>
+<label><input type="radio" name="group" value="sex" checked><span>Recorded sex</span></label>
+<label><input type="radio" name="group" value="age"><span>Age</span></label></fieldset>
+<label class="metricselect"><span class="sr">Subgroup metric</span><select id="submetric"><option value="rmse">RMSE</option><option value="mae">MAE</option><option value="res">Mean residual</option></select></label>
+</div>
+<div class="visual" id="subgroups"></div>
+<p class="explain" id="d-explain"></p>
+<p class="finding" id="d-note" aria-live="polite"></p>
+<p class="source">Notebook §9d · Unweighted subgroup estimates</p>
+</section>
+</div>
+<footer>
+<p><strong>Interpretation.</strong> NHANES measured BMI at one visit. The activity comparison cannot establish a causal effect. Subgroup results are descriptive. This analysis did not test the differences for statistical significance or formally evaluate fairness.</p>
+<p><strong>Source.</strong> Hannah Dong’s analysis of the National Health and Nutrition Examination Survey, 2017–2018. Values come from the saved notebook outputs. All counts are unweighted. The weighted view in panel A uses survey weights. All test results are unweighted.</p>
+</footer>
+<details>
+<summary>View all data and calculation notes</summary>
+<p>Each chart uses aggregate results. RMSE is the square root of the average squared error. MAE is the average absolute error. Both are expressed in BMI units (kg/m²). R² compares squared error with that of predicting the test-set mean. A negative value indicates larger squared error than that reference.</p>
+<div class="scroll">
+<table class="values" id="data-a">
+<caption>A. Mean BMI, kg/m²</caption>
+<thead><tr><th scope="col">Vigorous recreation</th><th scope="col">Adults</th><th scope="col">Weighted</th><th scope="col">Unweighted</th></tr></thead>
+<tbody>
+<tr><th scope="row">Yes</th><td>1,204</td><td>28.355</td><td>28.641</td></tr>
+<tr><th scope="row">No</th><td>3,924</td><td>30.403</td><td>30.222</td></tr>
+<tr><th scope="row">Overall</th><td>5,128</td><td>29.827</td><td>29.851</td></tr>
+</tbody></table>
+<table class="values" id="data-b">
+<caption>B. Test performance across models</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">RMSE</th><th scope="col">MAE</th><th scope="col">R²</th></tr></thead>
+<tbody>
+<tr><th scope="row">Baseline OLS</th><td>7.1275</td><td>5.3179</td><td>0.0106</td></tr>
+<tr><th scope="row">Updated OLS</th><td>7.0024</td><td>5.1937</td><td>0.0451</td></tr>
+<tr><th scope="row">Random forest</th><td>7.1301</td><td>5.2671</td><td>0.0099</td></tr>
+<tr><th scope="row">Mean only</th><td>7.1839</td><td>5.3443</td><td>−0.0051</td></tr>
+</tbody></table>
+<table class="values" id="data-c">
+<caption>C. Measured and predicted test BMI, kg/m²</caption>
+<thead><tr><th scope="col">BMI</th><th scope="col">Minimum</th><th scope="col">Maximum</th><th scope="col">Width</th></tr></thead>
+<tbody>
+<tr><th scope="row">Measured</th><td>14.20</td><td>84.40</td><td>70.20</td></tr>
+<tr><th scope="row">Predicted</th><td>23.95</td><td>35.44</td><td>11.49</td></tr>
+</tbody></table>
+<table class="values" id="data-d">
+<caption>D. Test errors by recorded sex and age, kg/m²</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Adults</th><th scope="col">RMSE</th><th scope="col">MAE</th><th scope="col">Mean residual</th></tr></thead>
+<tbody>
+<tr><th scope="row">Female</th><td>538</td><td>7.786</td><td>5.650</td><td>−0.454</td></tr>
+<tr><th scope="row">Male</th><td>488</td><td>6.021</td><td>4.691</td><td>−0.499</td></tr>
+<tr><th scope="row">20–39 years</th><td>319</td><td>7.180</td><td>5.564</td><td>−0.735</td></tr>
+<tr><th scope="row">40–59 years</th><td>310</td><td>7.380</td><td>5.514</td><td>−1.112</td></tr>
+<tr><th scope="row">60+ years</th><td>397</td><td>6.540</td><td>4.647</td><td>0.229</td></tr>
+</tbody></table>
+</div>
+<p>Panel A uses the two-year mobile examination center weight (WTMEC2YR) for its weighted view. The mean-only benchmark in panel B predicts the training mean. Panel C shows the observed and predicted extrema separately, without pairing individuals. In panel D, the same test participants appear under both grouping variables. Differences use the displayed precision and may differ slightly from calculations using unrounded results.</p>
+</details>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const set=(id,s)=>byId(id).textContent=s;
+const choice=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+const rows=letter=>Array.from(byId('data-'+letter).tBodies[0].rows,row=>Array.from(row.cells,c=>c.textContent));
+const num=s=>Number(String(s).replace('−','-').replace(/,/g,''));
+const label=n=>String(n).replace('-','−');
+function plot(id,caption,series,ticks){
+ const pos=n=>100*(n-ticks[0])/(ticks[ticks.length-1]-ticks[0]);
+ const guides=ticks.map(t=>'<i class="grid '+(t===0?'zero':'')+'" style="left:'+pos(t)+'%"></i>').join('');
+ const axis=ticks.map(t=>'<b style="left:'+pos(t)+'%">'+label(t)+'</b>').join('');
+ let h='<table class="chart"><caption class="sr">'+caption+'</caption><tbody>';
+ for (const [name,count,x,text,focus] of series) {
+   const m=Array.isArray(x)?'<i class="interval" style="left:'+pos(x[0])+'%;width:'+(pos(x[1])-pos(x[0]))+'%"></i>':'<i class="marker" style="left:'+pos(x)+'%"></i>';
+   h+='<tr class="'+(focus?'focus':'')+'"><th scope="row">'+name+(count?'<small>n = '+count+'</small>':'')+'</th><td aria-hidden="true"><div class="track">'+guides+m+'</div></td><td>'+text+'</td></tr>';
+ }
+ h+='<tr class="ticks" aria-hidden="true"><td></td><td><div class="scale">'+axis+'</div></td><td></td></tr></tbody></table>';
+ byId(id).innerHTML=h;
+}
+function renderActivity(){
+ const weighted=choice('weight')==='w', col=weighted?2:3, data=rows('a');
+ plot('activity',(weighted?'Weighted':'Unweighted')+' mean BMI in kg/m² by reported vigorous recreation',data.map((r,i)=>[i===0?'Yes':i===1?'No':'All adults',r[1],num(r[col]),r[col],i===0]),[28,29,30,31]);
+ set('a-explain',weighted?'Means use examination weights. Counts show the adults in each group.':'Each adult contributes equally to the mean. Counts show the adults in each group.');
+ const gap=(num(data[1][col])-num(data[0][col])).toFixed(2);
+ byId('a-note').innerHTML='Adults reporting vigorous recreation had a '+(weighted?'weighted':'sample')+' mean BMI <b>'+gap+' kg/m² lower</b> than adults reporting none.';
+}
+function renderModels(){
+ const m=choice('metric'), col={rmse:1,mae:2,r2:3}[m], data=rows('b');
+ const ticks={rmse:[7,7.05,7.1,7.15,7.2],mae:[5.15,5.2,5.25,5.3,5.35],r2:[-0.02,0,0.02,0.04,0.06]}[m];
+ const name={rmse:'Root mean squared error',mae:'Mean absolute error',r2:'Coefficient of determination'}[m];
+ plot('models',name+(m==='r2'?'':' in kg/m²')+' on the test set',data.map((r,i)=>[r[0],null,num(r[col]),r[col],i===1]),ticks);
+ set('b-hint',m==='r2'?'Higher is better':'Lower is better (kg/m²)');
+ set('b-explain',name+'. The mean-only model predicts the training mean.');
+ const diff=Math.abs(num(data[0][col])-num(data[1][col]));
+ byId('b-note').innerHTML=m==='r2'?'Compared with baseline OLS, updated OLS explained <b>'+(diff*100).toFixed(2)+' percentage points more</b> of the variation in test BMI.':'Updated OLS reduced '+m.toUpperCase()+' by <b>'+diff.toFixed(4)+' kg/m²</b> ('+(100*diff/num(data[0][col])).toFixed(1)+'%) compared with baseline OLS.';
+}
+function renderRanges(){
+ const span=choice('extent')==='span',data=rows('c');
+ plot('ranges',span?'Width of each BMI range in kg/m²':'Minimum and maximum BMI in kg/m²',data.map((r,i)=>[r[0],null,span?[0,num(r[3])]:[num(r[1]),num(r[2])],span?r[3]:r[1]+'–'+r[2],i===1]),span?[0,20,40,60,80]:[0,30,60,90]);
+ set('c-explain',span?'Width equals the maximum minus the minimum within each series.':'Each line extends from the smallest to the largest value in its series.');
+ byId('c-note').innerHTML=span?'The predicted range spanned <b>'+(100*num(data[1][3])/num(data[0][3])).toFixed(1)+'%</b> of the measured range. This percentage describes the span of BMI values.':'The model predicted <b>no values above 35.44 kg/m²</b>, even though measured BMI reached 84.40 kg/m².';
+}
+function renderGroups(){
+ const age=choice('group')==='age',m=byId('submetric').value,col={rmse:2,mae:3,res:4}[m],data=age?rows('d').slice(2):rows('d').slice(0,2);
+ const ticks={rmse:[6,6.5,7,7.5,8],mae:[4.5,5,5.5,6],res:[-1.2,-0.6,0,0.6]}[m];
+ const what={rmse:'Root mean squared error',mae:'Mean absolute error',res:'Mean residual'}[m];
+ const vals=data.map(r=>num(r[col])), high=vals.indexOf(Math.max(...vals)), low=vals.indexOf(Math.min(...vals));
+ plot('subgroups',what+' in kg/m² by '+(age?'age':'recorded sex'),data.map((r,i)=>[r[0],r[1],num(r[col]),r[col],m==='res'?i===low:i===high]),ticks);
+ set('d-explain',m==='res'?'Residual equals measured minus predicted BMI (kg/m²). Negative values indicate overprediction on average.':what+' in kg/m². Smaller values indicate less error.');
+ const groups=age?['adults aged 20–39','adults aged 40–59','adults aged 60 and older']:['female participants','male participants'];
+ byId('d-note').innerHTML=m==='res'?'Average overprediction was largest for <b>'+groups[low]+'</b> ('+Math.abs(vals[low]).toFixed(3)+' kg/m²).':m.toUpperCase()+' was <b>'+(vals[high]-vals[low]).toFixed(3)+' kg/m² higher</b> for '+groups[high]+' than for '+groups[low]+'.';
+}
+function render(){renderActivity();renderModels();renderRanges();renderGroups()}
+for(const e of document.querySelectorAll('input,select')) e.addEventListener('change',render);
+byId('reset').addEventListener('click',()=>{for(const e of document.querySelectorAll('input[checked]'))e.checked=true;byId('submetric').selectedIndex=0;render()});
+render();
+</script>
+</body>
+</html>
