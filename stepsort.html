@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StepSort | Hannah Dong</title>
+<meta name="description" content="Sort a week of step counts. Compare bubble sort and insertion sort, replay swaps and find the median in Hannah Dong’s interactive digital health project.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="stepsort.css">
+<script defer src="stepsort-core.js"></script>
+<script defer src="stepsort.js"></script>
+</head>
+<body>
+<!-- Lucide: ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-CodeXml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+<symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-Pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+<symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-SkipBack" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M3 20V4"/></symbol>
+<symbol id="i-SkipForward" viewBox="0 0 24 24"><path d="M21 4v16"/><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></symbol>
+<symbol id="i-SlidersHorizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+<symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-Activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></svg>
+<a class="skip" href="#lab">Skip to the visualizer</a>
+<header><div class="wrap row">
+<a class="brand" href="./"><span>HD</span>Hannah Dong</a>
+<nav aria-label="Project"><a href="./#engineering">Engineering</a><a href="pawvita.html">PawVita</a><a class="source" href="#source"><svg aria-hidden="true"><use href="#i-CodeXml"/></svg> Source &amp; tests</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="name">
+<h1 id="name"><small>Algorithm visualizer</small>StepSort<span aria-hidden="true">.</span></h1>
+<div><h2>What’s a typical day for your step count?</h2>
+<p>Sort a week of steps from lowest to highest. The fourth count is the median. Try two algorithms and watch how they get there.</p></div>
+</section>
+<noscript>This visualizer needs JavaScript. Enable it to sort the sample week.</noscript>
+<section id="lab" aria-label="Interactive sorting lab">
+<div class="toolbar row">
+<div role="group" class="methods" aria-label="Sorting algorithm">
+<button id="bubble" aria-pressed="true">Bubble sort</button>
+<button id="insertion" aria-pressed="false">Insertion sort</button>
+</div>
+<div class="tools"><button id="shuffle">Shuffle</button><button id="edit"><svg aria-hidden="true"><use href="#i-SlidersHorizontal"/></svg> Edit week</button><button id="reset" aria-label="Restore sample week" title="Restore sample week"><svg aria-hidden="true"><use href="#i-RotateCcw"/></svg></button></div>
+</div>
+<div class="stage">
+<div class="board">
+<div class="row"><h2>Daily steps</h2><span id="week">Sample week</span></div>
+<div id="plot" role="img" aria-label="Daily steps"></div>
+<div class="row chartfoot"><span id="legend">Current pair</span><span id="frame"></span></div>
+<input id="seek" type="range" min="0" max="1" value="0" aria-label="Sorting progress">
+<div class="row controls">
+<div class="player"><button id="back" aria-label="Previous step" title="Previous step"><svg aria-hidden="true"><use href="#i-SkipBack"/></svg></button><button id="play"><svg aria-hidden="true"><use href="#i-Play"/></svg> Play</button><button id="next" aria-label="Next step" title="Next step"><svg aria-hidden="true"><use href="#i-SkipForward"/></svg></button></div>
+<label class="speed"><span>Speed</span><select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><svg aria-hidden="true"><use href="#i-ChevronDown"/></svg></label>
+</div>
+</div>
+<aside aria-label="Current operation">
+<div class="row"><h2>Inside the sort</h2><span id="pass"></span></div>
+<div id="explain" role="status" aria-atomic="true"><strong id="action"></strong><p id="details"></p></div>
+<dl><div><dt>Comparisons</dt><dd id="comp">0</dd></div><div><dt>Swaps</dt><dd id="swaps">0</dd></div></dl>
+<div class="logic"><h3 id="rule">Bubble sort</h3><p id="ruleText"></p></div>
+<button id="jump">Show sorted week</button>
+</aside>
+</div>
+</section>
+<section class="review" aria-labelledby="result">
+<div><small>Full run comparison</small><h2 id="result">Same median, different paths.</h2><p id="summary"></p>
+<p id="mean"></p></div>
+<div class="compare">
+<table><caption class="sr">Totals for the current seven days, after each sort finishes</caption>
+<thead><tr><th>Method</th><th>Comparisons</th><th>Swaps</th></tr></thead>
+<tbody><tr><th scope="row">Bubble</th><td id="bc"></td><td id="bs"></td></tr>
+<tr><th scope="row">Insertion</th><td id="ic"></td><td id="is"></td></tr></tbody></table>
+<p>Try increasing the highest count. What changes: the mean, the median, or both?</p>
+</div></section>
+<section id="source" aria-labelledby="notes"><small>Engineering notes</small><h2 id="notes">Source &amp; tests</h2>
+<div class="notes"><div><h3>What moves with a bar?</h3>
+<p>Each bar keeps its weekday as an ID. The sorter records a snapshot for each comparison and swap. The player reads those snapshots in either direction, so rewinding never changes the input. Equal counts stay in weekday order.</p></div>
+<div><h3>What does it cost?</h3>
+<p>Both sorts can take O(n²) comparisons. This version of bubble sort stops after a pass with no swaps. Both methods take O(n) comparisons on sorted input. Saving O(n) IDs per frame for replay costs up to O(n³) space, a trade-off suited to a seven-day example.</p></div></div>
+<p>Run the checks from the repository with <code>node --test StepSort.test.cjs</code>.</p>
+<div class="files"><a href="https://github.com/huanjiao/digital-health/blob/main/stepsort-core.js"><svg aria-hidden="true"><use href="#i-CodeXml"/></svg> Sorting code</a><a href="https://github.com/huanjiao/digital-health/blob/main/stepsort.js">Playback code</a><a href="https://github.com/huanjiao/digital-health/blob/main/StepSort.test.cjs"><svg aria-hidden="true"><use href="#i-Check"/></svg> Automated tests</a></div>
+</section>
+</main>
+<footer><div class="wrap row"><span>Hannah Dong · StepSort</span><a href="./">Digital health portfolio</a></div></footer>
+<dialog id="editor" aria-labelledby="editTitle"><form id="entry">
+<div class="row"><h2 id="editTitle">Edit daily steps</h2><button type="button" aria-label="Close editor" id="close"><svg aria-hidden="true"><use href="#i-X"/></svg></button></div>
+<p>Enter whole numbers from 0 to 99,999. Your entries stay in this tab and disappear when you reload.</p>
+<div id="fields"></div>
+<div class="row"><button type="button" id="cancel">Cancel</button><button class="save" type="submit">Apply week</button></div>
+</form></dialog>
+</body>
+</html>
