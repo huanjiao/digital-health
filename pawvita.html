@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone Project PawVita | Hannah Dong</title>
+<meta name="description" content="Change a time limit or setting and replay the rules behind a digital health suggestion. An interactive capstone by Hannah Dong.">
+<style>:root{--ink:#111521;--blue:#002fa7;--tint:#edf4ff;--green:#087553;--muted:#47546b;--line:#d7dfec;--mono:Menlo,Consolas,"Liberation Mono",monospace;font:100%/1.5 "Avenir Next","Segoe UI",Verdana,sans-serif;color:var(--ink);background:white;scroll-padding:1rem;scrollbar-color:#95acdc #f3f7ff}
+*{box-sizing:border-box}
+::selection{background:#b8daff;color:var(--ink)}
+body,h1,h2,h3,p,fieldset,legend,ul{margin:0;padding:0}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button,a{color:inherit;text-underline-offset:.25em;touch-action:manipulation}
+button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+a{text-decoration:none} a:hover,.link:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.choices input:focus-visible+span{outline:3px solid #f29d1a;outline-offset:3px}
+svg{width:1.18em;height:1.18em;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;display:inline-block;flex:none}
+button:disabled{opacity:.35;cursor:not-allowed}
+.skip{position:absolute;left:1rem;top:-8rem;background:white;padding:1rem;z-index:5}.skip:focus{top:1rem}
+.wrap{width:min(92%,78rem);margin:auto}
+.space,.bar,.brand,nav,.code-link,.time,.ends,.monitor-head h2,.dark h3,.playbar,.controls,.row,.score,.example>div{display:flex;align-items:center;gap:.5rem}
+.space,.bar,.time,.ends,.playbar,.row{justify-content:space-between}
+header,footer{border-bottom:1px solid var(--line)}.bar{min-height:4.5rem}
+.brand{font-size:1.2rem;font-weight:700;letter-spacing:-.03em;gap:.75rem}.monogram{display:grid;place-items:center;background:var(--blue);color:white;width:2rem;height:2rem;font-size:.875rem;border-radius:50%}
+nav{gap:2rem;font-weight:600;font-size:.9375rem}.code-link,.link,footer a{color:var(--blue);font-weight:600}
+.intro,#story{display:grid;grid-template-columns:34% 1fr;align-items:center;gap:2rem}
+.intro{padding:2.5rem 0 2rem}
+h1,h2,h3{line-height:1.2;letter-spacing:-.03em}
+h1{font-size:clamp(3rem,5.2vw,4.75rem);line-height:1.1;letter-spacing:-.04em}
+h1 svg{width:.62em;height:.62em;color:var(--blue);margin-left:.15em;transform:rotate(9deg);stroke-width:2.2}
+h1 span,.kicker{display:block;text-transform:uppercase;font:700 .8125rem/1.4 var(--mono);color:var(--blue);letter-spacing:.1em;margin-bottom:.5rem}
+.intro h2{font-size:clamp(1.375rem,2.05vw,2rem)}.intro p{font-size:1.0625rem;color:var(--muted);max-width:68ch;margin-top:.5rem}
+#show{display:grid;grid-template-columns:30% minmax(0,1fr);border:1px solid #c6d2e7;border-radius:1.25rem;overflow:hidden;background:#f8faff;box-shadow:0 12px 32px #002fa70a}
+aside{padding:2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;min-width:0}
+aside h2{font-size:1.4rem}.link{font-size:.9375rem;min-height:2rem}
+legend,.time,.example h3{font-size:1rem;font-weight:600}
+.time{margin-bottom:-1rem}output{color:var(--blue);font:700 1.125rem var(--mono)}
+#minute{appearance:none;height:.45rem;border-radius:1rem;background:linear-gradient(90deg,var(--blue) var(--fraction,75%),#dce4f5 var(--fraction,75%));margin:.75rem 0;accent-color:var(--blue);width:100%}
+#minute::-webkit-slider-thumb{appearance:none;width:1.375rem;height:1.375rem;background:var(--blue);border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px var(--blue)}
+.ends{font: .8125rem var(--mono);color:var(--muted);margin-top:-1.25rem}
+fieldset{border:none;min-width:0}legend{margin-bottom:.5rem}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #cbd5e7;border-radius:.65rem;padding:.25rem;background:white}
+.choices label{cursor:pointer;position:relative}.choices input{position:absolute;opacity:0;width:100%;height:100%;margin:0}
+.choices span{display:block;text-align:center;padding:.625rem 0;border-radius:.4rem;font-size:.875rem;font-weight:600}
+.choices label:hover span{background:var(--tint)}.choices input:checked+span,.solid,#pauseplay{background:var(--blue);color:white}
+.example{padding-top:1.25rem;border-top:1px solid var(--line)}
+.example>div{flex-wrap:wrap;margin-top:.75rem;gap:.5rem}
+.example button{font-weight:500;color:var(--blue);font-size:.875rem;background:var(--tint);padding:.5rem .625rem;border-radius:.5rem;border:1px solid #c4d6fa}
+.example button:hover,.controls button:not(:disabled):hover,#timeline button:hover{background:#d6e4ff;color:#062c83}
+.console{min-width:0;background:white;display:flex;flex-direction:column}
+.monitor{isolation:isolate;position:relative;display:flex;flex-direction:column;flex:1;color:white;background:#062f9e;overflow:hidden;padding:1.25rem 2rem 1rem}
+.monitor:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#7295f675 1px,transparent 1.3px) 0 0/18px 18px;mask-image:linear-gradient(transparent 1%,black 32%,black 78%,transparent)}
+.monitor-head h2{font-size:1.14rem;gap:.65rem}.monitor-head span,.seed small,.row small,.score{font: .8125rem/1.35 var(--mono)}
+.monitor-head span{color:#e4edff}
+#graph{position:relative;min-height:18.75rem;flex:1;display:flex;align-items:center;margin:.75rem 0}
+.seed{width:18%;display:grid;justify-items:center;text-align:center;line-height:1.25;position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:1}
+.seed div{color:white;background:#1847bc;outline:1px solid #91acff;box-shadow:0 0 0 7px #ffffff15;display:grid;place-items:center;width:4.25rem;height:4.25rem;border-radius:50%}
+.seed svg{width:2.35rem;height:2.35rem;transform:rotate(6deg)}.seed strong{font-size:1.15rem;margin-top:1rem}.seed small{margin-top:.25rem;color:#deebff}
+#wires{position:absolute;left:9%;width:27%;height:100%;top:0;overflow:visible}
+#wires path{vector-effect:non-scaling-stroke;stroke:#98b7ff;stroke-width:1.5;opacity:.8}
+#wires .winner{stroke:#aff4c8;stroke-width:3;opacity:1}
+#wires .out{stroke-dasharray:4 6;opacity:.65}
+#candidates{margin-left:36%;display:grid;grid-template-rows:repeat(5,1fr);width:64%;align-self:stretch;align-items:center;z-index:1}
+.row{text-align:left;position:relative;width:100%;min-height:3.25rem;padding:.5rem .875rem;border-radius:.625rem;background:#113fae;border:1px solid #7798f3;color:white;gap:.75rem}
+.row .item{font-weight:600;flex:1;line-height:1.25;display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}
+.row svg{font-size:1.125rem}.row small{font-weight:400;color:#daebff}
+.row.out{background:#0b308d;border-color:#5579d8;color:#dce8ff}
+.row.winner{background:#c2ffdb;border-color:#c2ffdb;color:#053d30;box-shadow:0 0 0 3px #aef6d322}
+.row.winner small{color:#175844}.score{font-weight:600;text-align:right;white-space:nowrap;gap:.25rem}
+.row:hover,.row[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+#explain{font-size:.9375rem;color:#eff5ff;line-height:1.35;min-height:2.7em;display:flex;align-items:center;border-top:1px solid #ffffff45;padding-top:.625rem}
+.playbar{padding:1rem 1.5rem;gap:1rem;border-left:1px solid var(--line)}
+.controls{gap:.25rem}.controls button,.solid{font-size:.9375rem;min-width:2.5rem;min-height:2.65rem;border-radius:.5rem}
+#pauseplay,.solid{padding:.625rem 1rem;font-weight:600;white-space:nowrap}#pauseplay{min-width:6.75rem}
+#pauseplay:hover,.solid:hover{background:#031f68;color:white}
+#timeline{display:flex;flex:1;max-width:32rem;gap:.25rem}
+#timeline button{color:#495670;font-weight:600;flex:1;font-size:.875rem;flex-direction:column;padding:.375rem .125rem;gap:.375rem}
+#timeline button:before{content:"";height:4px;background:#d8e0f1;width:100%;border-radius:2px}
+#timeline button.done:before{background:#9dbbfb}#timeline button[aria-current="step"]:before{background:var(--blue)}#timeline button[aria-current="step"]{color:var(--blue)}
+#story{margin-top:1.5rem;border-left:.3rem solid var(--green);background:#effaf5;border-radius:0 .75rem .75rem 0;padding:1.5rem 2rem;color:#0b4539}
+#story .kicker{color:#096246}#story h2{font-size:1.5rem}#story.mid{background:var(--tint);border-color:var(--blue);color:#102862}#story.mid .kicker{color:var(--blue)}
+#changed{font-size:.9375rem;margin-top:.25rem}#changed:empty{display:none}
+.note{margin:1rem 0;color:var(--muted);font-size:.9rem}
+.section{margin:4rem 0}.section h2{font-size:clamp(1.65rem,3vw,2.4rem)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin:1.5rem 0 2rem;align-items:center}
+.dark{background:#101d39;color:white;border-radius:.875rem;padding:1.5rem;min-width:0}
+.dark h3,.exposition h3{font-size:1.125rem}#step-count{font:.875rem var(--mono);color:#bfcef8}
+#lines{margin-top:1.25rem}#lines button{font:.9375rem/1.4 var(--mono);color:#d6e3ff;display:flex;width:100%;justify-content:flex-start;text-align:left;padding:.75rem;gap:1rem;border-radius:.4rem}
+#lines span{color:#b2c6ef}#lines button:hover{background:#253860}#lines [aria-current="step"]{background:#1a439f;color:white}
+.exposition p,details p,#testlog{color:var(--muted);max-width:70ch;margin-top:.5rem}.exposition h3:not(:first-child){margin-top:1.5rem}
+details{border-top:1px solid var(--line);padding:1rem 0}summary{cursor:pointer;font-weight:600;color:var(--blue)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fc;padding:1rem;border-radius:.5rem;max-height:32rem;overflow:auto;font: .9rem/1.65 var(--mono)}
+#test-results{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1rem 0}#test-results li{display:flex;align-items:center;gap:.5rem;color:#075740}#test-results .fail{color:#98232a}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+ .row,.choices span,button{transition:background-color .18s,color .18s}
+ .trace #wires path:not(.out){animation:draw .55s ease-out}
+ .trace .row.winner{animation:choose .45s ease-out}
+ @keyframes draw{from{clip-path:inset(-5% 100% -5% -5%)}to{clip-path:inset(-5% -5% -5% -5%)}}
+ @keyframes choose{from{transform:translateX(-.5rem)}to{transform:none}}
+}
+@media(max-width:75rem){
+ aside{padding:1.25rem} #show{grid-template-columns:32% minmax(0,1fr)}.monitor{padding-inline:1.25rem}
+ .playbar{padding-inline:.75rem;gap:.5rem}.row .item{display:grid;gap:.1rem}
+ #candidates{margin-left:31%;width:69%}#wires{width:22%}
+}
+@media(max-width:62rem){
+ #show{display:block}aside{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+ aside .space,.example{grid-column:1/-1}.time,#minute,.ends{grid-column:1/-1}
+ .example{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding-top:.875rem}.example>div{margin:0}
+ .grid2{grid-template-columns:1fr}.exposition p{max-width:none}.intro{gap:1.25rem}.intro p{font-size:1rem}
+ .row .item{display:flex;gap:.5rem}
+}
+@media(max-width:44rem){
+ .bar{min-height:3.75rem}.brand{font-size:1rem;gap:.5rem}nav a:not(.code-link){display:none}nav{font-size:.875rem}
+ .intro,#story{grid-template-columns:1fr;gap:.875rem}.intro{padding:1.5rem 0}.intro h2{font-size:1.25rem}
+ aside{padding:1rem;gap:1rem}.example{display:none}fieldset{grid-column:1/-1}legend{margin-bottom:.25rem}
+ .monitor{padding:1rem .75rem}.monitor-head h2{font-size:1rem}
+ .seed{width:16%}.seed div{width:2.5rem;height:2.5rem}.seed svg{width:1.5rem;height:1.5rem}.seed strong{font-size:.875rem}.seed small{display:none}
+ #candidates{margin-left:24%;width:76%}#wires{left:8%;width:16%}.row .item{display:grid;gap:.125rem}.row{gap:.375rem;padding:.375rem .5rem;font-size:.875rem}
+ .row>svg{display:none}.row small,.score{font-size:.75rem}.row .score svg{display:none}
+ .playbar{flex-direction:column}#timeline{width:100%;max-width:none}.controls{gap:.75rem}
+ #story{padding:1rem}.section{margin:2.5rem 0}.dark{padding:1rem .75rem}#lines button{font-size:.8125rem;gap:.5rem;padding:.75rem .25rem}
+ #test-results{grid-template-columns:1fr}.solid{padding:.625rem .75rem}.section .space{flex-wrap:wrap}footer .space{display:grid}
+}
+@media(max-width:24rem){
+ .row{font-size:.8125rem}.row .score{white-space:normal;max-width:4rem}.seed strong{font-size:.8125rem}.monitor-head span{font-size:.75rem}
+ #graph{min-height:21rem}.choices span{font-size:.8125rem}
+}</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-PawPrint" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol><symbol id="i-Trees" viewBox="0 0 24 24"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></symbol><symbol id="i-Building2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-Footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol><symbol id="i-PersonStanding" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></symbol><symbol id="i-Armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol><symbol id="i-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-CodeXml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-Pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-SkipBack" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M3 20V4"/></symbol><symbol id="i-SkipForward" viewBox="0 0 24 24"><path d="M21 4v16"/><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></symbol><symbol id="i-SlidersHorizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-Clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol id="i-MapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-FileCode2" viewBox="0 0 24 24"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m5 16-3 3 3 3"/><path d="m9 22 3-3-3-3"/></symbol><symbol id="i-Download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-FlaskConical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol><symbol id="i-Activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol><symbol id="i-GitBranch" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></symbol><symbol id="i-ClipboardCheck" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-ListFilter" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-CircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-SquareCode" viewBox="0 0 24 24"><path d="m10 9-3 3 3 3"/><path d="m14 15 3-3-3-3"/><rect x="3" y="3" width="18" height="18" rx="2"/></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol></svg>
+<a href="#show" class="skip">Skip to the visualizer</a>
+<header><div class="wrap bar">
+<a class="brand" href="https://huanjiao.github.io/digital-health/"><span class="monogram">HD</span>Hannah Dong</a>
+<nav aria-label="On this page"><a href="#show">Visualizer</a><a href="#notes">Engineering</a><a class="code-link" href="#source"><svg aria-hidden="true"><use href="#i-CodeXml"/></svg> Source &amp; tests</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="project">
+<h1 id="project"><span>Capstone Project</span>PawVita<svg aria-hidden="true"><use href="#i-PawPrint"/></svg></h1>
+<div><h2>Explainable Health Recommendation Visualizer</h2>
+<p>Why did a walk win? Change one constraint, then replay the decision to see which options drop out and why.</p></div>
+</section>
+<section id="show" aria-label="Activity recommendation simulator">
+<aside>
+<div class="space"><h2>Scenario</h2><button id="reset" class="link"><svg aria-hidden="true"><use href="#i-RotateCcw"/></svg> Reset</button></div>
+<div class="time"><label for="minute">Time available</label><output id="time" for="minute">15 min</output></div>
+<input type="range" min="0" max="20" step="1" value="15" id="minute">
+<div class="ends"><span>0 min</span><span>20 min</span></div>
+<fieldset><legend>Setting</legend>
+<div class="choices"><label><input type="radio" name="place" value="any" checked><span>Any</span></label><label><input type="radio" name="place" value="in"><span>Indoors</span></label><label><input type="radio" name="place" value="out"><span>Outdoors</span></label></div>
+</fieldset>
+<fieldset><legend>Preferred activity</legend>
+<div class="choices"><label><input type="radio" name="preference" value="walk" checked><span>Walk</span></label><label><input type="radio" name="preference" value="stretch"><span>Stretch</span></label><label><input type="radio" name="preference" value="none"><span>Either</span></label></div>
+</fieldset>
+<div class="example"><h3>Try a different scenario</h3><div><button data-case="desk">Desk break</button><button data-case="tie">Tied scores</button><button data-case="short">No time</button></div></div>
+</aside>
+<div class="console">
+<div class="monitor">
+<div class="space monitor-head"><h2><svg aria-hidden="true"><use href="#i-GitBranch"/></svg> Decision trace</h2><span id="count"></span></div>
+<div id="graph">
+<div class="seed"><div><svg aria-hidden="true"><use href="#i-PawPrint"/></svg></div><strong id="seed-text">15 min</strong><small id="seed-place">Any setting</small></div>
+<svg id="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="candidates"></div>
+</div>
+<div id="explain" aria-live="polite"></div>
+</div>
+<div class="playbar">
+<div class="controls"><button id="prev" aria-label="Previous step" title="Previous step"><svg aria-hidden="true"><use href="#i-SkipBack"/></svg></button><button id="pauseplay"><svg aria-hidden="true"><use href="#i-Play"/></svg> Replay</button><button id="next" aria-label="Next step" title="Next step"><svg aria-hidden="true"><use href="#i-SkipForward"/></svg></button></div>
+<div id="timeline" role="group" aria-label="Decision steps"></div>
+</div>
+</div>
+</section>
+<section id="story" aria-live="polite" aria-atomic="true"><div><div class="kicker" id="step"></div><h2 id="result"></h2></div><div><p id="why"></p><p id="changed"></p></div></section>
+<p class="note">Illustrative, rule-based prototype. No personal data is collected. Scores represent preferences, not medical guidance or predicted health benefits.</p>
+<section class="section" id="notes" aria-labelledby="architecture">
+<div class="kicker">Computer Science &amp; Engineering for Digital Health</div>
+<h2 id="architecture">Inside the decision engine</h2>
+<div class="grid2">
+<div class="dark"><div class="space"><h3><svg aria-hidden="true"><use href="#i-SquareCode"/></svg> Pseudocode</h3><span id="step-count"></span></div><div id="lines"></div></div>
+<div class="exposition">
+<h3>Constraints first, preferences second</h3>
+<p>The engine drops options that exceed the time limit or require the wrong setting. It gives each remaining option one point per minute and adds 25 points for a preference match. The bonus is larger than the entire 20-minute range, so a preferred option always beats a longer alternative.</p>
+<h3>A reproducible result</h3>
+<p>One pass finds the highest score. In a tie, the alphabetically earlier ID wins. This is a software convention, not a claim that one activity is healthier. With no match, the engine returns no suggestion.</p>
+</div></div>
+<details><summary>Data structures, runtime and accessibility</summary>
+<p>Each activity is a record with an ID, duration, setting and activity type. Five snapshots retain the first exclusion reason and the score components. The diagram, step explanation and code highlight all read the same trace. Inspect any option to see its evidence.</p>
+<p>For <em>n</em> options the fixed number of passes takes O(n) time. Selecting a winner alone needs O(1) extra space; keeping the trace for replay costs O(n). The player uses explicit play, pause, tick and seek transitions. Manual navigation stops playback. The controls support keyboard navigation and respect reduced-motion settings.</p></details>
+<details><summary>Design rationale and limitations</summary>
+<p>In my weight-management capstone, I wanted a person to be able to question a suggestion. A change from 15 to 14 minutes is enough to remove the park walk. Revealing the rule makes that switch predictable and gives the person control over the scenario.</p>
+<p>The example catalog, timing and scores are design choices. The tool does not infer fitness, estimate weight change or train a machine-learning model. It cannot evaluate medical suitability. A next step would be to test whether people can explain a result and decide when to ignore it.</p></details>
+</section>
+<section class="section" id="source" aria-labelledby="test-title">
+<div class="space"><h2 id="test-title">Source &amp; tests</h2><button class="solid" id="checks"><svg aria-hidden="true"><use href="#i-FlaskConical"/></svg> Run tests</button></div>
+<p id="testlog" role="status">Run the checks locally, including all 189 combinations of time, setting and preference.</p>
+<ul id="test-results"></ul>
+<details><summary>View the JavaScript engine</summary><pre id="engine-source"></pre></details>
+<details><summary>View the automated tests</summary><pre id="qa-source"></pre></details>
+<button class="link" id="download"><svg aria-hidden="true"><use href="#i-Download"/></svg> Download source and tests (.js)</button>
+</section>
+</main><footer><div class="wrap space"><span>Hannah Dong · PawVita</span><a href="https://huanjiao.github.io/digital-health/">Digital health portfolio</a></div></footer>
+<script id="engine">/* PawVita | pure, deterministic recommendation engine. No browser APIs or personal data. */
+const Paw = (() => {
+  const catalog = Object.freeze([
+    {id:'park', name:'Park walk',     min:15, place:'out', kind:'walk',    icon:'Trees'},
+    {id:'hall', name:'Hallway walk',  min:10, place:'in',  kind:'walk',    icon:'Building2'},
+    {id:'loop', name:'Short walk',    min:5,  place:'any', kind:'walk',    icon:'Footprints'},
+    {id:'flow', name:'Stretch break', min:10, place:'any', kind:'stretch', icon:'PersonStanding'},
+    {id:'chair',name:'Seated stretch',min:3,  place:'any', kind:'stretch', icon:'Armchair'}
+  ].map(Object.freeze));
+
+  // Shallow copies are sufficient: every record field is a primitive.
+  function decide(input, activities = catalog) {
+    const {minutes, place, preference} = input;
+    if (!Number.isInteger(minutes) || minutes < 0 || minutes > 20 ||
+        !['in','out','any'].includes(place) ||
+        !['walk','stretch','none'].includes(preference)) {
+      throw new RangeError('Choose a valid setting, preference and 0–20 whole minutes.');
+    }
+    const frames = [];
+    let rows = activities.map(a => ({...a, reason:null, bonus:0, score:null}));
+    const record = (title, detail, code) => {
+      frames.push({title, detail, code, rows, count:rows.filter(r => !r.reason).length});
+    };
+    record('Read the options', 'Start with five example activities. Each has a duration, setting and type.',
+           'rows = catalog.map(copy)');
+    // Hard constraints come before ranking. Keep the first reason for exclusion.
+    rows = rows.map(r => r.min > minutes ? {...r,reason:'Too long'} : r);
+    const timed = rows.filter(r => r.reason).length;
+    record('Check the time', timed === 0 ? 'All five options fit the time available.' :
+           timed + ' of 5 take longer than ' + minutes + ' min. An exact fit stays in.',
+           'keep if duration <= minutes');
+    const wrongPlace = r => place !== 'any' && r.place !== 'any' && r.place !== place;
+    rows = rows.map(r => !r.reason && wrongPlace(r)
+      ? {...r,reason:r.place === 'in' ? 'Indoor only' : 'Outdoor only'} : r);
+    const excluded = rows.filter(r => r.reason && r.reason !== 'Too long');
+    record('Check the setting', excluded.length ?
+      excluded.map(r=>r.name).join(', ') + ' does not match the selected setting.' :
+      'The selected setting rules out no additional activities.',
+      'keep if compatible(setting)');
+    // A preference match outweighs any time difference within the 20-minute window.
+    rows = rows.map(r => {
+      if (r.reason) return r;
+      const bonus = r.kind === preference ? 25 : 0;
+      return {...r,bonus,score:r.min + bonus};
+    });
+    record('Score the matches', rows.every(r=>r.reason) ? 'Nothing qualifies, so no scores are assigned.' :
+      preference === 'none' ? 'With no preference, each available minute used earns one point.' :
+      'Each minute earns one point. A preferred activity gets 25 extra points.',
+      'score = minutesUsed + bonus');
+    // One-pass argmax with stable ID tie-break. No sort is needed.
+    let winner = null;
+    for (const r of rows) {
+      if (r.reason) continue;
+      if (!winner || r.score > winner.score || (r.score === winner.score && r.id < winner.id)) winner = r;
+    }
+    const tied = winner && rows.some(r => r.id !== winner.id && r.score === winner.score);
+    const why = !winner ? 'No option fits. The shortest example takes 3 minutes. You can skip this break.' :
+      tied ? 'Two options tie at ' + winner.score + ' points. The earlier activity ID wins: ' + winner.id + '.' :
+      winner.bonus ? winner.min + ' minutes + 25 preference points. This is the longest matching activity that fits.' :
+      'It uses the most time among the available options. No preference bonus applied.';
+    record(winner ? winner.name + ' · ' + winner.min + ' min' : 'No activity fits', why,
+           'return maxByScoreThenId(rows)');
+    return {frames, winner, tied:Boolean(tied)};
+  }
+
+  // Paused ticks are inert, including a tick already queued when the user seeks.
+  function transition(state, event, target) {
+    const {index, playing} = state;
+    if (event === 'play') return {index:index === 4 ? 0 : index, playing:true};
+    if (event === 'pause') return {index,playing:false};
+    if (event === 'seek') return {index:Math.max(0,Math.min(4,target)),playing:false};
+    if (event === 'tick' && playing) return {index:Math.min(4,index+1),playing:index < 3};
+    return state;
+  }
+  return {catalog,decide,transition};
+})();</script>
+<script id="qa">// Visible self-checks use the same functions as the live diagram, never a mock.
+function runChecks() {
+  const base={minutes:15,place:'any',preference:'walk'};
+  const pick=(changes={},items)=>Paw.decide({...base,...changes},items).winner?.id;
+  const cases=[
+    ['Exact duration is eligible',()=>pick()==='park' && pick({minutes:14})==='hall'],
+    ['Indoor setting removes the park walk',()=>pick({place:'in'})==='hall'],
+    ['Preference can change the winner',()=>pick({preference:'stretch'})==='flow'],
+    ['No result below three minutes',()=>!pick({minutes:2}) && !pick({minutes:0})],
+    ['Stable ties after reversing the catalog',()=>{
+      const tie={minutes:10,preference:'none'};
+      return pick(tie)==='flow' && pick(tie,[...Paw.catalog].reverse())==='flow';
+    }],
+    ['Out-of-range minutes are rejected',()=>{
+      try{pick({minutes:-1});return false;}catch(e){return e instanceof RangeError;}
+    }],
+    ['No autoplay after a manual step',()=>{
+      const seek=Paw.transition({index:0,playing:true},'seek',2);
+      return !seek.playing && Paw.transition(seek,'tick').index===2;
+    }],
+    ['Eligible winners across all 189 scenarios',()=>{
+      for(let minutes=0;minutes<=20;minutes++)for(const place of ['in','out','any'])
+        for(const preference of ['none','walk','stretch']){
+          const result=Paw.decide({minutes,place,preference});
+          const valid=Paw.catalog.filter(a=>a.min<=minutes && (a.place==='any'||place==='any'||a.place===place));
+          if(valid.length ? !valid.some(a=>a.id===result.winner?.id) : result.winner!==null)return false;
+        }
+      return true;
+    }]
+  ];
+  return cases.map(([label,check])=>{
+    try{return {label,ok:check()};}catch(e){return {label,ok:false,detail:e.message};}
+  });
+}</script>
+<script>'use strict';
+const el = id => document.getElementById(id);
+const icon = name => '<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+const steps = ['Load','Time','Place','Score','Pick'];
+const places = {in:'Indoors',out:'Outdoors',any:'Any setting'};
+const presets = {reset:[15,'any','walk'],desk:[10,'in','stretch'],tie:[10,'any','none'],short:[2,'any','walk']};
+let current, trace, prior='', inspect=null, timer;
+let state = {index:4,playing:false};
+function controls(){
+  const selected = name => document.querySelector('input[name="'+name+'"]:checked').value;
+  return {minutes:el('minute').valueAsNumber,place:selected('place'),preference:selected('preference')};
+}
+function update(reset=false){
+  const old = trace?.winner?.id;
+  const oldName = trace?.winner?.name || 'No match';
+  const input = controls();
+  const next = Paw.decide(input);
+  if(!current || reset) prior='';
+  else if(old !== next.winner?.id) prior='Previously: '+oldName+'.';
+  else if(current.minutes!==input.minutes || current.place!==input.place || current.preference!==input.preference)
+    prior=next.winner ? 'The same choice still wins.' : 'Still no match.';
+  current=input; trace=next;
+  el('minute').style.setProperty('--fraction',input.minutes*5+'%');
+  el('time').textContent=input.minutes+' min';
+  el('minute').setAttribute('aria-valuetext',input.minutes+' minutes');
+  el('seed-text').textContent=el('time').textContent;
+  el('seed-place').textContent=places[input.place];
+  advance('seek',4);
+}
+function advance(event,target){
+  clearTimeout(timer);
+  state=Paw.transition(state,event,target);
+  inspect=null;
+  render();
+  if(state.playing)timer=setTimeout(()=>advance('tick'),2300);
+}
+function choose(which){
+  const [minutes,place,preference]=presets[which];
+  el('minute').value=minutes;
+  for(const [key,val] of Object.entries({place,preference}))
+    document.querySelector('input[name="'+key+'"][value="'+val+'"]').checked=true;
+  update(which==='reset');
+}
+function button(text,where,action){
+  const b=document.createElement('button');
+  b.textContent=text;b.onclick=action;el(where).append(b);return b;
+}
+const stageButtons=steps.map((name,i)=>button(name,'timeline',()=>advance('seek',i)));
+const codeButtons=steps.map((_,i)=>button('','lines',()=>advance('seek',i)));
+const rows=Paw.catalog.map((a,i)=>button('','candidates',()=>{
+  clearTimeout(timer);
+  state=Paw.transition(state,'pause');
+  inspect=inspect===i?null:i;
+  render(false);
+}));
+function render(animate=true){
+  const {index,playing}=state, frame=trace.frames[index];
+  const end=index===4;
+  const winner=end?trace.winner:null;
+  const point=n=>n+' pt'+(n===1?'':'s');
+  el('count').textContent=frame.count+' / 5 eligible';
+  const lines=[];
+  frame.rows.forEach((r,i)=>{
+    const chosen=winner?.id===r.id;
+    const css=chosen?'winner':r.reason?'out':'';
+    const verdict=r.reason || (r.score===null ? (index===0?'Loaded':'Eligible') : point(r.score));
+    const row=rows[i];
+    row.className='row '+css;
+    row.setAttribute('aria-pressed',String(inspect===i));
+    row.setAttribute('aria-label',r.name+', '+r.min+' minutes, '+places[r.place]+', '+verdict+(chosen?', selected':'')+'. Inspect reasoning');
+    row.innerHTML=icon(r.icon)+'<span class="item">'+r.name+'<small>'+r.min+' min</small></span><span class="score">'+(chosen?icon('CircleCheck'):'')+verdict+'</span>';
+    const y=10+20*i;
+    lines.push('<path class="'+css+'" d="M 0 50 C 52 50, 42 '+y+', 100 '+y+'"/>');
+  });
+  if(animate)el('wires').innerHTML=lines.join('');
+  el('graph').classList.toggle('trace',animate);
+  const r=frame.rows[inspect];
+  let detail='Select an activity to inspect its constraints and score.';
+  if(r){
+    const evidence=r.reason==='Too long'?'needs '+(r.min-current.minutes)+' more min.':
+      r.reason?'excluded by the setting.':r.score===null?'not scored yet.':
+      r.min+' time + '+r.bonus+' preference = '+point(r.score)+'.';
+    detail=r.name+' ('+r.id+') · '+places[r.place]+' · '+evidence;
+  }else if(winner)detail=winner.name+' wins with '+point(winner.score)+'. Select any activity to see why.';
+  el('explain').textContent=detail;
+  el('step').textContent='Step '+(index+1)+' of 5 · '+(end?'Suggestion':steps[index]);
+  el('story').classList.toggle('mid',!end||!winner);
+  el('result').textContent=frame.title;
+  el('why').textContent=frame.detail;
+  el('changed').textContent=end?prior:'';
+  el('prev').disabled=index===0;
+  el('next').disabled=end;
+  el('pauseplay').innerHTML=playing?icon('Pause')+' Pause':icon('Play')+(end?' Replay':' Play');
+  el('step-count').textContent='Step '+(index+1)+' / 5';
+  steps.forEach((_,i)=>{
+    const code=codeButtons[i];
+    if(!code.firstChild)code.innerHTML='<span>0'+(i+1)+'</span>';
+    if(!code.lastChild || code.childNodes.length===1)code.append(document.createTextNode(trace.frames[i].code));
+    for(const b of [stageButtons[i],code]){
+      if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+      b.classList.toggle('done',i<index);
+    }
+  });
+}
+el('minute').addEventListener('input',()=>update());
+document.querySelectorAll('input[type=radio]').forEach(b=>b.onchange=()=>update());
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>choose(b.dataset.case));
+el('reset').onclick=()=>choose('reset');
+el('pauseplay').onclick=()=>advance(state.playing?'pause':'play');
+el('prev').onclick=()=>advance('seek',state.index-1);
+el('next').onclick=()=>advance('seek',state.index+1);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.playing)advance('pause')});
+for(const id of ['engine','qa'])el(id+'-source').textContent=el(id).textContent.trim();
+el('checks').onclick=()=>{
+  const report=runChecks();
+  el('testlog').textContent=report.filter(t=>t.ok).length+' of '+report.length+' checks passed.';
+  el('test-results').replaceChildren(...report.map(t=>{
+    const item=document.createElement('li');
+    item.className=t.ok?'':'fail';
+    item.innerHTML=icon(t.ok?'CircleCheck':'X');
+    item.append(document.createTextNode((t.ok?'Pass: ':'Fail: ')+t.label));
+    return item;
+  }));
+};
+el('download').onclick=()=>{
+  const contents=[el('engine').textContent,el('qa').textContent,
+    'const results=runChecks();console.table(results);if(results.some(t=>!t.ok))throw Error("A check failed");'].join('\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([contents],{type:'text/javascript'}));
+  link.download='PawVita-engine-and-tests.js';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};
+update(true);</script>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
+</body></html>
