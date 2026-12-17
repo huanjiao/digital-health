@@ -1,0 +1,221 @@
+/* Dark portfolio theme. Adapted button and segmented tokens from
+   https://github.com/wangdicoder/tiny-design (packages/tokens).
+MIT License
+
+Copyright (c) 2019 Di Wang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+:root[data-tiny-theme="dark"] {
+  color-scheme:dark;
+  --ty-color-primary:#63bdff;
+  --ty-color-bg:#08090b;
+  --ty-color-bg-container:#23252a;
+  --ty-color-text:#fafbff;
+  --ty-color-text-secondary:#bbc1ca;
+  --ty-button-round-radius:40px;
+  --ty-button-padding-inline-lg:20px;
+  --ty-segmented-padding:2px;
+  --ty-segmented-item-gap:4px;
+  --ty-segmented-item-padding-inline-md:12px;
+  --ty-segmented-item-shadow-selected:0 1px 2px #0001,0 1px 3px #0002;
+  --blue:var(--ty-color-primary);
+  --ink:var(--ty-color-text);
+  --text:var(--ty-color-text-secondary);
+  --rule:#292d33;
+  --fog:#111317;
+  background:var(--ty-color-bg);
+  color:var(--ink);
+}
+main{overflow:clip}
+.skip:focus{color:#001c49}
+.mast {background:var(--ty-color-bg);border:0}
+.brand img{filter:brightness(0) invert(1)}
+#navigation{color:#c5c9d1}
+#navigation a{position:relative;white-space:nowrap}
+#navigation a:hover{color:white;text-decoration:none}
+#navigation a::after{
+  content:"";height:2px;position:absolute;bottom:.3rem;inset-inline:0;
+  background:var(--blue);transform-origin:0;transform:scaleX(0)
+}
+#navigation a:is(:focus-visible,:hover)::after{transform:scaleX(1)}
+#menu span{background:var(--ink)}
+.git,.btn,#motion,.group select{border-radius:var(--ty-button-round-radius)}
+.btn{padding-inline:var(--ty-button-padding-inline-lg)}
+.primary,.white{background:white;color:#0c1117}
+.secondary,.git,#motion{background:#1b1d21;color:var(--ink);border:1px solid #ffffff1a}
+.primary:hover,.white:hover{background:#c9eaff;color:#081721}
+.secondary:hover,.git:hover,#motion:hover{background:#252c35;color:white;border-color:#7292ac}
+.btn,.git{position:relative}
+.hero{
+  position:relative;isolation:isolate;grid-template-columns:56% 44%;
+  padding-block:clamp(3rem,6vw,6.5rem) clamp(4.5rem,7vw,8rem);
+}
+.hero .intro>* , .hero .portrait, .catalog article:not([hidden]){animation:none}
+.intro h1{
+  font-size:min(6.24vw,5.9rem);font-weight:550;line-height:1.028;letter-spacing:-.062em;
+  margin:1.7rem 0 1.9rem;
+}
+.intro h1 .line{display:block;overflow:clip;color:var(--ink);padding:.08em .08em .14em 0;margin:-.08em -.08em -.14em 0}
+.line b{display:block;font-weight:inherit}
+.line b span{
+  background:linear-gradient(110deg,#a4dcff 0%,#249bff 55%,#427bfe 100%);
+  color:transparent;background-clip:text;-webkit-background-clip:text;
+}
+.eyebrow{font-size:.76rem;letter-spacing:.14em;gap:.72rem}
+.eyebrow:before{width:.48rem;height:.48rem;border-radius:50%;box-shadow:0 0 12px currentColor}
+.intro .deck{max-width:min(90%,31rem);line-height:1.5}
+.portrait{
+  position:absolute;width:59%;left:48%;top:50%;transform:translateY(-50%);margin:0;
+  aspect-ratio:1;isolation:isolate;user-select:none;
+}
+.portrait::before{
+  content:"";position:absolute;inset:3% -10%;z-index:-1;
+  background:radial-gradient(closest-side,#00377677,transparent);
+}
+.portrait img,.portrait canvas{position:absolute;inset:0;width:100%;height:auto;pointer-events:none}
+.portrait img{filter:invert(1) hue-rotate(178deg) brightness(1.35);mix-blend-mode:screen}
+#motion{
+  display:flex;gap:.5rem;align-items:center;justify-content:center;position:absolute;
+  bottom:1.55rem;right:0;z-index:2;min-height:2.75rem;padding:.65rem 1rem;
+  background:#11151ce6;color:#e5efff;font-size:.81rem;font-weight:500;
+}
+#motion svg{width:.81rem;color:var(--blue)}
+#motion .play,.still #motion .pause{display:none}
+.still #motion .play{display:block}
+
+#research{position:relative;background:linear-gradient(118deg,#061f59,#0b388f 68%,#143e95)}
+.research-copy strong{color:#fff}
+.research-copy h2,#cs-heading,.work-head h2,.bio h2{letter-spacing:-.05em}
+.group option{background:#0e2142;color:#fff}
+#engineering{padding-block:clamp(4rem,8vw,8rem)}
+#cs-heading{max-width:19em;font-size:clamp(2.25rem,4vw,4rem);line-height:1.06;margin-bottom:3.5rem}
+.pv-copy h3{font-size:clamp(1.8rem,2.75vw,2.75rem);font-weight:550;letter-spacing:-.04em}
+.pv-copy .pv-tag{font-weight:500}
+.pv-copy .pv-tech{color:#e2e6ed;font-weight:500}
+.pv-graph{background:linear-gradient(120deg,#052056,#173885);border:1px solid #ffffff18}
+.pv-graph svg{display:block}
+.pv-graph span{color:#e1ebff;font-size:.9rem}
+.sort-preview{background:linear-gradient(145deg,#192e54,#091629)}
+.pvlab+.pvlab{padding-top:4rem;margin-top:4rem}
+.pv-graph:is(:hover,:focus-visible){border-color:var(--blue)}
+.pv-graph:not(.sort-preview) circle[cx="98"]{fill:#123278}
+.pv-graph .trace{stroke:#fff;fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:12 200;opacity:0}
+.filters{position:relative;padding:var(--ty-segmented-padding);gap:var(--ty-segmented-item-gap);
+  border-radius:1.6rem;background:#141519;border:1px solid var(--rule);isolation:isolate}
+.filters button{
+  padding-inline:var(--ty-segmented-item-padding-inline-md);font-size:.91rem;
+  color:var(--text);border-radius:1.5rem;min-height:2.75rem
+}
+.filters button:hover{background:var(--ty-color-bg-container);color:white}
+.filters button[aria-pressed=true],.selection{background:#fff;color:#101010;font-weight:500;
+  box-shadow:var(--ty-segmented-item-shadow-selected)}
+.filters.enhanced button[aria-pressed=true]{background:transparent;box-shadow:none}
+.selection{position:absolute;left:0;top:0;z-index:-1;border-radius:1.5rem;pointer-events:none}
+.art{border-radius:1rem;position:relative;isolation:isolate}
+.art img{filter:invert(1) hue-rotate(180deg) saturate(1.15)}
+.art::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit;
+  border:1px solid #ffffff24;background:radial-gradient(closest-side at var(--mx,50%) var(--my,50%),#78b8ff26,transparent);opacity:0}
+.card:is(:hover,:focus-visible) .art::before{opacity:1;border-color:#6dafffa3}
+.card:is(:hover,:focus-visible) h3{text-decoration:none;color:var(--blue)}
+.card .labels{font-size:.86rem}
+.card h3{font-weight:550}
+.foot{color:var(--text)}
+.foot a{color:white}
+@media(min-width:70.01rem){
+  #navigation{gap:min(2.12vw,2rem)}
+  .mast-inner{gap:2rem}
+  #navigation a{font-size:.96rem}
+}
+@media(min-width:62.01rem){
+  .pvlab+.pvlab{grid-template-columns:47% 1fr}
+  .pvlab+.pvlab .pv-copy{grid-area:1 / 2}
+}
+@media(max-width:62rem){
+  .pvlab{max-width:42rem}
+  .pv-graph{max-width:none}
+}
+@media(max-width:47rem){
+  #navigation{background:var(--fog);max-height:calc(100dvh - 4.4rem);overflow:auto}
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:2.6rem 0}
+  .intro h1{font-size:min(10.84vw,4.9rem);margin:1.25rem 0 1.45rem}
+  .intro .deck{max-width:30rem}
+  .portrait{position:relative;inset:auto;transform:none;align-self:center;width:min(116%,31rem);margin:1rem 0 .45rem}
+  #motion{bottom:.9rem}
+  #cs-heading{margin-bottom:2.5rem}
+  .pvlab+.pvlab{margin-top:3rem;padding-top:3rem}
+}
+@media(max-width:38rem){
+  .filters{gap:0}
+  .filters button{font-size:clamp(.8rem,3.6vw,.93rem);padding-inline:1.4vw}
+  .btn{padding-inline:3vw}
+}
+@media(max-width:23.5rem){
+  .filters button{font-size:.785rem;padding-inline:.22rem}
+}
+@media(forced-colors:active){
+  .line b span{color:CanvasText}
+  .filters button[aria-pressed=true]{outline:2px solid Highlight}
+
+}
+@media(prefers-reduced-motion:no-preference){
+  .btn,.git,#motion,.pv-graph,.card .art,#menu span,#navigation a::after,.art::before{
+    transition:background-color .25s,border-color .25s,color .25s,opacity .3s,transform .48s var(--ease)
+  }
+  .btn:hover,.git:hover,.card:hover .art{transform:translateY(-4px)}
+  .btn:active,.git:active,#motion:active{transform:scale(.96)}
+  .pv-graph:is(:hover,:focus-visible){transform:translateY(-5px) scale(1.015)}
+  .card:is(:hover,:focus-visible) .art img{transform:scale(1.085)}
+  .moving .line b{animation:lift .96s var(--ease) both}
+  .moving .line:nth-child(2) b{animation-delay:.095s}
+  .moving .line:nth-child(3) b{animation-delay:.19s}
+  .moving .intro .eyebrow{animation:appear .65s var(--ease) both}
+  .moving .intro .deck{animation:slideUp .9s .28s var(--ease) both}
+  .moving .intro .actions{animation:slideUp .95s .36s var(--ease) backwards}
+  .moving .intro:focus-within .actions{animation:none}
+  .moving .pv-graph.in-view .trace{animation:route 3.3s linear infinite}
+  .moving .pv-graph.in-view rect[x="225"][y="36"]{animation:reward 3.3s infinite}
+  .moving .sort-preview.in-view .day{animation:swap 4.6s cubic-bezier(.68,0,.22,1) infinite}
+  .first-day{--step:62px;--lift:10px}
+  .second-day{--step:-62px;--lift:-10px}
+  .moving .sort-preview.in-view:is(:focus-visible,:hover) .day{animation-play-state:paused}
+}
+@keyframes route{
+  0%{stroke-dashoffset:-36;opacity:0}
+  9%,31%{opacity:1}
+  42%,100%{stroke-dashoffset:-162;opacity:0}
+}
+@keyframes reward{0%,29%,67%,100%{fill:#c2ffdb}40%{fill:#73fabc;stroke:white;stroke-width:3}}
+@keyframes swap {
+  0%,16%,87%,100%{transform:none}
+  26%,77%{transform:translate(calc(var(--step) * .5),var(--lift))}
+  36%,67%{transform:translateX(var(--step))}
+}
+@keyframes lift {
+  from{transform:translateY(116%) skewY(6deg);opacity:.1}
+  to{transform:none;opacity:1}
+}
+@keyframes slideUp{from{transform:translateY(32px);opacity:0}to{transform:none;opacity:1}}
+.still {scroll-behavior:auto}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+.still .sort-preview .day,.still .card .art img,.still .btn,.still .git,.still .pv-graph,.still .card .art{transform:none!important}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
